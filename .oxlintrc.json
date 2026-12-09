@@ -1,0 +1,459 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "plugins": ["typescript", "unicorn", "oxc"],
+  "categories": {
+    "correctness": "error"
+  },
+  "jsPlugins": ["@shadcn/lint"],
+  "settings": {
+    "shadcn": {
+      "ui": "@/components/ui",
+      "componentImports": ["^@/components/ui/cilo/[^/]+/"],
+      "ignoreImports": ["^recharts$"]
+    }
+  },
+  "rules": {
+    "shadcn/no-restyle": [
+      "error",
+      {
+        "allow": ["layout"],
+        "contracts": [
+          {
+            "pattern": "^Accordion$",
+            "allow": ["layout", "border", "rounded-lg"]
+          },
+          {
+            "pattern": "^AccordionItem$",
+            "allow": ["layout", "border-b", "last:border-b-0", "px-4"]
+          },
+          {
+            "pattern": "^Alert$",
+            "allow": [
+              "layout",
+              "*:[svg]:text-success",
+              "*:[svg]:text-warning",
+              "bg-success/10",
+              "bg-warning/10",
+              "border-success/30",
+              "border-warning/30",
+              "text-success",
+              "text-warning"
+            ]
+          },
+          {
+            "pattern": "^AlertDescription$",
+            "allow": ["layout", "text-success/80", "text-warning/80"]
+          },
+          {
+            "pattern": "^AlertDialogMedia$",
+            "allow": [
+              "layout",
+              "bg-destructive/10",
+              "dark:bg-destructive/20",
+              "text-destructive"
+            ]
+          },
+          {
+            "pattern": "^AspectRatio$",
+            "allow": ["layout", "bg-muted", "rounded-lg"]
+          },
+          {
+            "pattern": "^Avatar$",
+            "allow": ["layout", "grayscale", "rounded-lg"]
+          },
+          {
+            "pattern": "^AvatarBadge$",
+            "allow": ["layout", "bg-success"]
+          },
+          {
+            "pattern": "^AvatarFallback$",
+            "allow": ["layout", "rounded-lg"]
+          },
+          {
+            "pattern": "^AvatarGroup$",
+            "allow": ["layout", "grayscale"]
+          },
+          {
+            "pattern": "^AvatarImage$",
+            "allow": ["layout", "grayscale"]
+          },
+          {
+            "pattern": "^Badge$",
+            "allow": [
+              "layout",
+              "bg-info/10",
+              "bg-success/10",
+              "bg-warning/10",
+              "text-info",
+              "text-success",
+              "text-warning"
+            ]
+          },
+          {
+            "pattern": "^Button$",
+            "allow": [
+              "layout",
+              "aria-expanded:text-destructive",
+              "capitalize",
+              "font-normal",
+              "gap-1",
+              "gap-2",
+              "hover:bg-accent",
+              "hover:text-accent-foreground",
+              "p-0",
+              "pl-2!",
+              "px-2.5",
+              "rounded-full",
+              "text-foreground",
+              "text-muted-foreground",
+              "transition-none"
+            ]
+          },
+          {
+            "pattern": "^Calendar$",
+            "allow": [
+              "layout",
+              "[&>button]:line-through",
+              "border",
+              "opacity-100",
+              "p-0",
+              "rounded-lg"
+            ]
+          },
+          {
+            "pattern": "^Card$",
+            "allow": ["layout", "gap-2", "p-0", "pb-4", "pt-0", "py-0"]
+          },
+          {
+            "pattern": "^CardContent$",
+            "allow": [
+              "layout",
+              "p-0",
+              "p-6",
+              "px-2",
+              "text-muted-foreground",
+              "text-sm"
+            ]
+          },
+          {
+            "pattern": "^CardFooter$",
+            "allow": ["layout", "bg-card", "border-t", "gap-2"]
+          },
+          {
+            "pattern": "^CardHeader$",
+            "allow": ["layout", "border-b", "p-0!"]
+          },
+          {
+            "pattern": "^CarouselItem$",
+            "allow": ["layout", "pl-1", "pt-1"]
+          },
+          {
+            "pattern": "^CodeBlockContent$",
+            "allow": ["layout", "scroll-fade-y"]
+          },
+          {
+            "pattern": "^CodeBlockLine$",
+            "allow": ["layout", "text-muted-foreground"]
+          },
+          {
+            "pattern": "^Collapsible$",
+            "allow": ["layout", "data-open:bg-muted", "gap-2", "rounded-md"]
+          },
+          {
+            "pattern": "^CollapsibleContent$",
+            "allow": [
+              "layout",
+              "gap-2",
+              "p-2.5",
+              "pt-0",
+              "text-sm",
+              "transition-[width]"
+            ]
+          },
+          {
+            "pattern": "^Command$",
+            "allow": ["layout", "border", "rounded-lg"]
+          },
+          {
+            "pattern": "^ContextMenuTrigger$",
+            "allow": [
+              "layout",
+              "border",
+              "border-dashed",
+              "rounded-xl",
+              "text-sm"
+            ]
+          },
+          {
+            "pattern": "^DropdownMenuContent$",
+            "allow": ["layout", "rounded-lg"]
+          },
+          {
+            "pattern": "^DropdownMenuItem$",
+            "allow": ["layout", "gap-2", "p-2"]
+          },
+          {
+            "pattern": "^DropdownMenuLabel$",
+            "allow": [
+              "layout",
+              "font-normal",
+              "p-0",
+              "text-muted-foreground",
+              "text-xs"
+            ]
+          },
+          {
+            "pattern": "^Empty$",
+            "allow": ["layout", "border", "border-dashed", "bg-muted/30"]
+          },
+          {
+            "pattern": "^EmptyContent$",
+            "allow": ["layout", "gap-2"]
+          },
+          {
+            "pattern": "^EmptyDescription$",
+            "allow": ["layout", "text-pretty"]
+          },
+          {
+            "pattern": "^FieldGroup$",
+            "allow": ["layout", "gap-2", "gap-3", "gap-4"]
+          },
+          {
+            "pattern": "^FieldLabel$",
+            "allow": ["layout", "font-normal"]
+          },
+          {
+            "pattern": "^FieldTitle$",
+            "allow": ["layout", "gap-2"]
+          },
+          {
+            "pattern": "^HoverCardContent$",
+            "allow": ["layout", "gap-0.5"]
+          },
+          {
+            "pattern": "^Input$",
+            "allow": ["layout", "bg-background"]
+          },
+          {
+            "pattern": "^InputGroupAddon$",
+            "allow": [
+              "layout",
+              "border-b",
+              "border-t",
+              "pl-1.5",
+              "text-muted-foreground"
+            ]
+          },
+          {
+            "pattern": "^InputGroupButton$",
+            "allow": [
+              "layout",
+              "data-[active=true]:bg-warning/10",
+              "data-[active=true]:text-warning",
+              "pr-1.5!",
+              "text-xs"
+            ]
+          },
+          {
+            "pattern": "^InputGroupInput$",
+            "allow": ["layout", "pl-0.5!"]
+          },
+          {
+            "pattern": "^InputGroupText$",
+            "allow": [
+              "layout",
+              "font-medium",
+              "font-mono",
+              "text-muted-foreground",
+              "text-xs"
+            ]
+          },
+          {
+            "pattern": "^InputGroupTextarea$",
+            "allow": ["layout", "font-mono", "text-sm"]
+          },
+          {
+            "pattern": "^InputOTPGroup$",
+            "allow": ["layout", "*:data-[slot=input-otp-slot]:text-xl"]
+          },
+          {
+            "pattern": "^Item$",
+            "allow": ["layout", "p-0", "p-2"]
+          },
+          {
+            "pattern": "^ItemContent$",
+            "allow": ["layout", "gap-0", "gap-1"]
+          },
+          {
+            "pattern": "^ItemDescription$",
+            "allow": ["layout", "leading-none"]
+          },
+          {
+            "pattern": "^ItemGroup$",
+            "allow": ["layout", "gap-4"]
+          },
+          {
+            "pattern": "^ItemTitle$",
+            "allow": ["layout", "line-clamp-1"]
+          },
+          {
+            "pattern": "^MarkerContent$",
+            "allow": ["layout", "shimmer"]
+          },
+          {
+            "pattern": "^MessageContent$",
+            "allow": ["layout", "gap-3", "gap-4"]
+          },
+          {
+            "pattern": "^MessageFooter$",
+            "allow": ["layout", "gap-2"]
+          },
+          {
+            "pattern": "^PopoverContent$",
+            "allow": ["layout", "gap-1", "p-0", "rounded-xl", "text-sm"]
+          },
+          {
+            "pattern": "^PopoverDescription$",
+            "allow": ["layout", "text-sm"]
+          },
+          {
+            "pattern": "^PopoverTitle$",
+            "allow": ["layout", "text-sm"]
+          },
+          {
+            "pattern": "^RadioGroup$",
+            "allow": ["layout", "gap-2"]
+          },
+          {
+            "pattern": "^ResizablePanelGroup$",
+            "allow": ["layout", "border", "rounded-lg"]
+          },
+          {
+            "pattern": "^ScrollArea$",
+            "allow": ["layout", "border", "rounded-md"]
+          },
+          {
+            "pattern": "^SelectTrigger$",
+            "allow": ["layout", "font-mono"]
+          },
+          {
+            "pattern": "^SheetTitle$",
+            "allow": ["layout", "font-mono"]
+          },
+          {
+            "pattern": "^SidebarMenuButton$",
+            "allow": ["layout", "text-sidebar-foreground/70"]
+          },
+          {
+            "pattern": "^Skeleton$",
+            "allow": ["layout", "rounded-full"]
+          },
+          {
+            "pattern": "^TableCell$",
+            "allow": ["layout", "font-medium"]
+          },
+          {
+            "pattern": "^ToggleGroupItem$",
+            "allow": ["layout", "rounded-xl"]
+          },
+          {
+            "pattern": "^TraceCollapsibleContent$",
+            "allow": ["layout", "gap-1.5", "gap-2"]
+          },
+          {
+            "pattern": "^TraceDescription$",
+            "allow": ["layout", "font-mono"]
+          },
+          {
+            "pattern": "^Stepper(Heading|Title|Description)$",
+            "allow": ["layout", "typography"]
+          },
+          {
+            "pattern": "^Stepper(List|Item|Content|Trigger|Done)?$",
+            "allow": ["layout", "spacing"]
+          },
+          {
+            "pattern": "^(MeterIndicator|MeterRingTrack|MeterRingIndicator)$",
+            "allow": ["layout", "color"]
+          },
+          {
+            "pattern": "^RatingItem$",
+            "allow": ["layout", "color"]
+          },
+          {
+            "pattern": "^ThinkingOrb$",
+            "allow": ["layout", "text-color"]
+          },
+          {
+            "pattern": "^WorkingArc$",
+            "allow": ["layout", "text-color"]
+          },
+          {
+            "pattern": "^Sortable(Content|Lists|ListContent)?$",
+            "allow": ["layout", "spacing"]
+          },
+          {
+            "pattern": "^SortableList$",
+            "allow": ["layout", "spacing"]
+          }
+        ]
+      }
+    ],
+    "shadcn/no-arbitrary-values": [
+      "error",
+      {
+        "allow": [
+          "layout",
+          "rounded-[inherit]",
+          "text-[0.9em]",
+          "transition-[color,box-shadow]",
+          "transition-[width,height]",
+          "transition-[width]"
+        ]
+      }
+    ],
+    "shadcn/no-inline-styles": "error",
+    "shadcn/no-raw-colors": [
+      "error",
+      {
+        "allow": ["fill-none"]
+      }
+    ],
+    "shadcn/require-static-classes": [
+      "error",
+      {
+        "mergeFunctions": ["navigationMenuTriggerStyle"]
+      }
+    ],
+    "shadcn/no-unknown-classes": [
+      "error",
+      {
+        "allow": ["style-lyra:ml-4"]
+      }
+    ]
+  },
+  "ignorePatterns": ["registry/shadcn/**"],
+  "overrides": [
+    {
+      "files": ["registry/cilo/base/blocks/input-group/b-input-group-8.tsx"],
+      "rules": {
+        "shadcn/no-raw-colors": "off"
+      }
+    },
+    {
+      "files": ["registry/cilo/components/**"],
+      "rules": {
+        "shadcn/no-restyle": "off"
+      }
+    },
+    {
+      "files": ["registry/cilo/base/blocks/card/b-card-3.tsx"],
+      "rules": {
+        "shadcn/require-static-classes": "off"
+      }
+    }
+  ],
+  "env": {
+    "builtin": true
+  }
+}

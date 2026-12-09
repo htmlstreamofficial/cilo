@@ -1,0 +1,32 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "jsx": "react-jsx",
+    "strict": true,
+    "skipLibCheck": true,
+    "esModuleInterop": true,
+    "allowImportingTsExtensions": true,
+    "resolveJsonModule": true,
+    "noEmit": true,
+    "types": ["node", "vite/client"],
+    "paths": {
+      "@/components/ui/*": ["../registry/shadcn/base/ui/*"],
+      "@/registry/bases/*": ["../registry/shadcn/*"],
+      "@/components/ui/cilo/*": ["../registry/cilo/components/*"],
+      "@/hooks/cilo/*": ["../registry/cilo/components/*"],
+      "@/lib/cilo/*": ["../registry/cilo/components/*"],
+      "@/app/(create)/components/icon-placeholder": [
+        "../registry/cilo/shared/lib/icon-placeholder.tsx"
+      ],
+      "@/*": [
+        "../registry/shadcn/base/*",
+        "../registry/cilo/base/*",
+        "../registry/cilo/shared/*"
+      ]
+    }
+  },
+  "include": ["stories", ".storybook", "scripts"]
+}

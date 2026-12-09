@@ -1,0 +1,16 @@
+.DS_Store
+*.log
+.vscode
+.idea
+*.tsbuildinfo
+.eslintcache
+
+node_modules
+
+/r.previous
+# The staging folder of an interrupted registry:build:static.
+/.registry-build-*/
+# @shadcn/lint's theme, written by scripts/lint-theme.ts before each lint run.
+/.lint/
+.env*
+!.env.example

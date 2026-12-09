@@ -1,0 +1,7 @@
+packages:
+  - packages/*
+  - storybook
+
+allowBuilds:
+  esbuild: true
+  unrs-resolver: false

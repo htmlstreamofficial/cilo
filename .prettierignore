@@ -1,0 +1,11 @@
+# Generated output and vendored upstream code — never reformatted.
+storybook-static
+r
+.registry-build-*
+registry/shadcn
+pnpm-lock.yaml
+# Storybook's generated registry CSS and installed-file map.
+storybook/.storybook/registry.generated.css
+storybook/.storybook/blocks.generated.json
+# Generated manifests — written by scripts/build-registry.ts, never reformatted.
+registry/**/registry.json

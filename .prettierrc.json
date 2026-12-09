@@ -1,0 +1,29 @@
+{
+  "semi": true,
+  "trailingComma": "all",
+  "tabWidth": 2,
+  "printWidth": 80,
+  "singleQuote": false,
+  "overrides": [
+    {
+      "files": ["registry/cilo/base/blocks/**/*.tsx"],
+      "options": {
+        "plugins": ["@ianvs/prettier-plugin-sort-imports"],
+        "importOrder": [
+          "^(react/(.*)$)|^(react$)",
+          "^(next/(.*)$)|^(next$)",
+          "<THIRD_PARTY_MODULES>",
+          "",
+          "^@/lib/(.*)$",
+          "^@/hooks/(.*)$",
+          "^@/components/ui/(.*)$",
+          "^@/components/(.*)$",
+          "",
+          "^[./]"
+        ],
+        "importOrderParserPlugins": ["typescript", "jsx"],
+        "importOrderTypeScriptVersion": "5.9.3"
+      }
+    }
+  ]
+}

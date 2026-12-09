@@ -1,0 +1,35 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "jsx": "react-jsx",
+    "strict": true,
+    "skipLibCheck": true,
+    "esModuleInterop": true,
+    "resolveJsonModule": true,
+    "isolatedModules": true,
+    "allowImportingTsExtensions": true,
+    "noEmit": true,
+    "types": ["node"],
+    "paths": {
+      // Blocks import stock primitives as "@/components/ui/<name>", as in a consumer's app;
+      // here that is the vendored shadcn source, whose own imports map to the same folders.
+      "@/components/ui": ["./registry/shadcn/base/ui"],
+      "@/components/ui/*": ["./registry/shadcn/base/ui/*"],
+      "@/registry/bases/*": ["./registry/shadcn/*"],
+      // A component's files are imported where they install, in their type's folder under cilo/<component>/.
+      "@/components/ui/cilo/*": ["./registry/cilo/components/*"],
+      "@/hooks/cilo/*": ["./registry/cilo/components/*"],
+      "@/lib/cilo/*": ["./registry/cilo/components/*"],
+      "@/app/(create)/components/icon-placeholder": [
+        "./registry/cilo/shared/lib/icon-placeholder.tsx"
+      ],
+      "@/*": ["./registry/shadcn/base/*", "./registry/cilo/shared/*"]
+    }
+  },
+  "include": ["registry", "scripts"],
+  // Vendored shadcn source is checked only through what blocks import.
+  "exclude": ["registry/shadcn"]
+}

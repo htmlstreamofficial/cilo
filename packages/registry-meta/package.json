@@ -1,0 +1,16 @@
+{
+  "name": "@cilo/registry-meta",
+  "private": true,
+  "version": "0.0.0",
+  "description": "The registry's axes (variants, styles), item names, import paths and static-output layout — one source for every project in the workspace",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "typescript": "~6.0.2"
+  }
+}

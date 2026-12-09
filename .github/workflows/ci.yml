@@ -1,0 +1,75 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+# tsc over the registry needs more than the 2 GB heap Node takes on the runner.
+env:
+  NODE_OPTIONS: --max-old-space-size=4096
+
+# A newer push to the same branch or PR supersedes the run in flight.
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+
+      - name: registry + scripts
+        run: |
+          pnpm typecheck
+          pnpm lint
+          pnpm format:check
+
+      - name: registry-meta
+        run: pnpm --filter @cilo/registry-meta typecheck
+
+      - name: static output is up to date
+        run: |
+          pnpm registry:build:static
+          git diff --exit-code -- r 'registry/**/registry.json'
+          # git diff ignores untracked files: a new output file left uncommitted fails here.
+          new="$(git ls-files --others --exclude-standard -- r 'registry/**/registry.json')"
+          test -z "$new" || { echo "uncommitted new output:"; echo "$new"; exit 1; }
+
+      - name: shadcn's own registry validate over every manifest and built catalog
+        run: pnpm registry:validate
+
+      - name: published files compile under shadcn's strictest templates (monorepo, vite)
+        run: pnpm typecheck:templates
+
+      - name: published files pass the eslint a Next 16 app runs (core-web-vitals + typescript, React Compiler rules)
+        run: pnpm lint:react
+
+  # Reads the registry source only, nothing the verify job builds.
+  storybook:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+
+      - name: storybook
+        run: |
+          pnpm --filter @cilo/storybook typecheck
+          pnpm --filter @cilo/storybook build-storybook

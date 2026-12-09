@@ -1,0 +1,54 @@
+@import "tailwindcss";
+/* The animate-in/out and accordion keyframes the registry components use;
+ * a consumer gets the same import from shadcn init. */
+@import "tw-animate-css";
+/* The shimmer and scroll-fade utilities attachment uses; shadcn init writes
+ * this same import into a consumer's CSS next to tw-animate-css. */
+@import "shadcn/tailwind.css";
+/* Inter as --font-sans, so the previews read in one face; a consumer's app chooses its own. */
+@import "@fontsource-variable/inter";
+/* shadcn/typeset: a project copies this file per shadcn's docs (code-block's typeset example). */
+@import "../../registry/shadcn/typeset/typeset.css";
+/* Streamdown's own classes (code-block's markdown example), the @source shadcn's site adds. */
+@source "../../node_modules/streamdown/dist/*.js";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Everything the registry defines — content dirs for the class scan, the 8
+ * style files, every palette's tokens, each component's own cssVars and the
+ * @theme inline mapping that makes them all runtime-overridable — is
+ * generated from the manifests. Run `pnpm generate:css` after editing any. */
+@import "./registry.generated.css";
+
+/* shadcn init's radius scale: every rounded-* step derives from --radius, which
+ * init writes as 0.625rem and a Cilo palette leaves alone (the shape is the style's). */
+:root {
+  --radius: 0.625rem;
+}
+
+@theme inline {
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+/* shadcn init's base layer: a bare `border` or `outline` reads the theme's
+ * --border/--ring, not Tailwind's currentColor default. */
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+}
+
+/* Always painted from the current --background/--foreground, whichever
+ * .dark/.theme-<name> classes preview.ts put on <html> resolved them to; antialiased as shadcn's
+ * Next template writes on its body. */
+body {
+  @apply bg-background text-foreground antialiased;
+  padding: 1.5rem;
+}
