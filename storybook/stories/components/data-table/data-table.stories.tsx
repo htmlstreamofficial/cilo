@@ -28,12 +28,12 @@ import {
   DataTableHeader,
   DataTablePinnedRows,
   DataTableRow,
-} from "@/components/ui/cilo/data-table/data-table";
-import { DataTableExpandButton } from "@/components/ui/cilo/data-table/data-table-expand-column";
-import { DataTableRowPinButton } from "@/components/ui/cilo/data-table/data-table-row-pinning";
+} from "@/components/cilo/data-table/data-table";
+import { DataTableExpandButton } from "@/components/cilo/data-table/data-table-expand-column";
+import { DataTableRowPinButton } from "@/components/cilo/data-table/data-table-row-pinning";
 import { Table } from "@/components/ui/table";
 import { cn } from "@/lib/utils";
-import { dataTableMeta } from "@/components/ui/cilo/data-table/data-table-types";
+import { dataTableMeta } from "@/components/cilo/data-table/data-table-types";
 
 interface Payment {
   id: string;

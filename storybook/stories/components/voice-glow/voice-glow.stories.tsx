@@ -4,10 +4,10 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 
 import { InputGroup, InputGroupTextarea } from "@/components/ui/input-group";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
-import { Beam } from "@/components/ui/cilo/beam/beam";
-import type { BeamPaint } from "@/components/ui/cilo/beam/beam";
-import { VoiceGlow } from "@/components/ui/cilo/voice-glow/voice-glow";
-import type { VoiceGlowState } from "@/components/ui/cilo/voice-glow/voice-glow";
+import { Beam } from "@/components/cilo/beam/beam";
+import type { BeamPaint } from "@/components/cilo/beam/beam";
+import { VoiceGlow } from "@/components/cilo/voice-glow/voice-glow";
+import type { VoiceGlowState } from "@/components/cilo/voice-glow/voice-glow";
 
 const STATES: { value: VoiceGlowState; label: string }[] = [
   { value: "rest", label: "Rest" },

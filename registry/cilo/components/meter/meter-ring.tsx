@@ -11,7 +11,7 @@ import {
   useMeter,
   type MeterLevel,
   type MeterProps,
-} from "@/components/ui/cilo/meter/meter";
+} from "@/components/cilo/meter/meter";
 
 type MeterRingSize = "sm" | "default" | "lg";
 

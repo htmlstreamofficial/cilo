@@ -4,8 +4,8 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 
 import { Button } from "@/components/ui/button";
 import { DirectionProvider } from "@/components/ui/direction";
-import type { BeamPaint } from "@/components/ui/cilo/beam/beam";
-import { VoiceWords } from "@/components/ui/cilo/voice-words/voice-words";
+import type { BeamPaint } from "@/components/cilo/beam/beam";
+import { VoiceWords } from "@/components/cilo/voice-words/voice-words";
 
 const ANSWER =
   "Your train leaves platform four at nine fifteen tonight, and the ride takes about two hours.";

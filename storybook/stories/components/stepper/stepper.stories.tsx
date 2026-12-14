@@ -24,11 +24,11 @@ import {
   StepperTrigger,
   useStepper,
   useStepperItem,
-} from "@/components/ui/cilo/stepper/stepper";
+} from "@/components/cilo/stepper/stepper";
 import type {
   StepperLabels,
   StepperOrientation,
-} from "@/components/ui/cilo/stepper/stepper";
+} from "@/components/cilo/stepper/stepper";
 
 type Flags = Record<string, boolean>;
 

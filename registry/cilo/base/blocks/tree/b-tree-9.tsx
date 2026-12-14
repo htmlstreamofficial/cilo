@@ -2,6 +2,7 @@
 
 import * as React from "react";
 
+import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import {
   Tree,
   TreeItem,
@@ -12,8 +13,7 @@ import {
   useTreeView,
   type TreeItems,
   type TreeLabels,
-} from "@/components/ui/cilo/tree/tree";
-import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
+} from "@/components/cilo/tree/tree";
 
 type Snapshot = "today" | "2026-01-01";
 

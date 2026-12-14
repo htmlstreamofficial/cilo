@@ -8,8 +8,8 @@ import {
   NumberFieldGroup,
   NumberFieldIncrement,
   NumberFieldInput,
-} from "@/components/ui/cilo/number-field/number-field";
-import type { NumberFieldLabels } from "@/components/ui/cilo/number-field/number-field";
+} from "@/components/cilo/number-field/number-field";
+import type { NumberFieldLabels } from "@/components/cilo/number-field/number-field";
 
 interface BoundsArgs {
   min: number;

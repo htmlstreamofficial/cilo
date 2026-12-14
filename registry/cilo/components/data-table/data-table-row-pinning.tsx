@@ -21,8 +21,8 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 
-import { useDataTablePartContext } from "@/components/ui/cilo/data-table/data-table";
-import type { DataTableRequires } from "@/components/ui/cilo/data-table/data-table-types";
+import { useDataTablePartContext } from "@/components/cilo/data-table/data-table";
+import type { DataTableRequires } from "@/components/cilo/data-table/data-table-types";
 
 // Spread into `tableFeatures` to let rows be pinned to the top or bottom of the table.
 const rowPinningFeatures = { rowPinningFeature };

@@ -5,12 +5,12 @@ import {
   useTable,
 } from "@tanstack/react-table";
 
-import { DataTable } from "@/components/ui/cilo/data-table/data-table";
+import { DataTable } from "@/components/cilo/data-table/data-table";
 import {
   createExpandColumn,
   DataTableExpandButton,
   expandingFeatures,
-} from "@/components/ui/cilo/data-table/data-table-expand-column";
+} from "@/components/cilo/data-table/data-table-expand-column";
 
 interface Task {
   id: string;

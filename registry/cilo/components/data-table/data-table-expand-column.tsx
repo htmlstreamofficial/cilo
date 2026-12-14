@@ -15,7 +15,7 @@ import {
 import { cn } from "@/lib/utils";
 import { IconPlaceholder } from "@/lib/icon-placeholder";
 import { Button } from "@/components/ui/button";
-import type { DataTableRequires } from "@/components/ui/cilo/data-table/data-table-types";
+import type { DataTableRequires } from "@/components/cilo/data-table/data-table-types";
 
 // Spread into `tableFeatures` to let rows expand: into their sub-rows (`getSubRows`) or
 // into the detail row DataTable's renderSubRow draws (`getRowCanExpand`).

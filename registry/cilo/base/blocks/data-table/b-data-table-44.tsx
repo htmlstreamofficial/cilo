@@ -8,19 +8,19 @@ import {
 } from "@tanstack/react-table";
 
 import { IconPlaceholder } from "@/lib/icon-placeholder";
-import { DataTable } from "@/components/ui/cilo/data-table/data-table";
+import { DataTable } from "@/components/cilo/data-table/data-table";
 import {
   actionBarFeatures,
   DataTableActionBar,
   DataTableActionBarAction,
-} from "@/components/ui/cilo/data-table/data-table-action-bar";
-import { DataTableEmptyState } from "@/components/ui/cilo/data-table/data-table-empty";
-import { DataTableExportButton } from "@/components/ui/cilo/data-table/data-table-export";
+} from "@/components/cilo/data-table/data-table-action-bar";
+import { DataTableEmptyState } from "@/components/cilo/data-table/data-table-empty";
+import { DataTableExportButton } from "@/components/cilo/data-table/data-table-export";
 import {
   createSelectColumn,
   selectionFeatures,
-} from "@/components/ui/cilo/data-table/data-table-select-column";
-import { dataTableMeta } from "@/components/ui/cilo/data-table/data-table-types";
+} from "@/components/cilo/data-table/data-table-select-column";
+import { dataTableMeta } from "@/components/cilo/data-table/data-table-types";
 
 interface Ticket {
   id: string;

@@ -9,11 +9,11 @@ import { TableBody, TableRow } from "@/components/ui/table";
 import {
   DataTableColumnCell,
   useDataTableCoreContext,
-} from "@/components/ui/cilo/data-table/data-table";
+} from "@/components/cilo/data-table/data-table";
 import {
   getColumnMeta,
   type DataTableInstance,
-} from "@/components/ui/cilo/data-table/data-table-types";
+} from "@/components/cilo/data-table/data-table-types";
 
 interface DataTableSkeletonProps extends Omit<
   React.ComponentProps<typeof TableBody>,

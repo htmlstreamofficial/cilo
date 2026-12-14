@@ -16,12 +16,12 @@ import {
   DataTable,
   DataTableHead,
   DataTableRow,
-} from "@/components/ui/cilo/data-table/data-table";
+} from "@/components/cilo/data-table/data-table";
 import {
   createSelectColumn,
   selectionFeatures,
-} from "@/components/ui/cilo/data-table/data-table-select-column";
-import { dataTableMeta } from "@/components/ui/cilo/data-table/data-table-types";
+} from "@/components/cilo/data-table/data-table-select-column";
+import { dataTableMeta } from "@/components/cilo/data-table/data-table-types";
 
 type Product = {
   sku: string;

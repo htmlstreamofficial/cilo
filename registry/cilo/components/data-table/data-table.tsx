@@ -36,7 +36,7 @@ import {
   type DataTableTableComponent,
   isRowHeaderCell,
   withoutCellState,
-} from "@/components/ui/cilo/data-table/data-table-types";
+} from "@/components/cilo/data-table/data-table-types";
 
 // The core reads every table, row, cell and header with the widened features and rows.
 type CoreTable = DataTableInstance<RowData>;

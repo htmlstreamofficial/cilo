@@ -12,7 +12,6 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
-import { Meter } from "@/components/ui/cilo/meter/meter";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -42,6 +41,7 @@ import {
   SidebarTrigger,
   useSidebar,
 } from "@/components/ui/sidebar";
+import { Meter } from "@/components/cilo/meter/meter";
 
 type Count = {
   value: number;

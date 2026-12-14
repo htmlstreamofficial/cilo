@@ -13,12 +13,12 @@ import {
   useTreeContext,
   useTreeItemContext,
   withTreeCause,
-} from "@/components/ui/cilo/tree/tree";
+} from "@/components/cilo/tree/tree";
 import type {
   TreeChangeDetails,
   TreeNode,
   TreeViewFeature,
-} from "@/components/ui/cilo/tree/tree";
+} from "@/components/cilo/tree/tree";
 
 type TreeCheckedState = "checked" | "unchecked" | "indeterminate";
 

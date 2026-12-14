@@ -8,11 +8,11 @@ import {
   type ColumnVisibilityState,
 } from "@tanstack/react-table";
 
-import { DataTable } from "@/components/ui/cilo/data-table/data-table";
+import { DataTable } from "@/components/cilo/data-table/data-table";
 import {
   DataTableViewOptions,
   visibilityFeatures,
-} from "@/components/ui/cilo/data-table/data-table-view-options";
+} from "@/components/cilo/data-table/data-table-view-options";
 
 type Member = {
   name: string;

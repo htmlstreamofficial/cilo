@@ -15,14 +15,14 @@ import { cn } from "@/lib/utils";
 import {
   DataTableCell,
   useDataTablePartContext,
-} from "@/components/ui/cilo/data-table/data-table";
+} from "@/components/cilo/data-table/data-table";
 import {
   type DataTableReactTable,
   isRowHeaderCell,
   toSpreadsheetText,
   type DataTableCellComponent,
   type DataTableRequires,
-} from "@/components/ui/cilo/data-table/data-table-types";
+} from "@/components/cilo/data-table/data-table-types";
 
 // The cell the core's cellComponent gets, from a table of any features.
 type AnyCell = React.ComponentProps<DataTableCellComponent>["cell"];

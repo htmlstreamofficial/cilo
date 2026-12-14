@@ -18,7 +18,7 @@ import {
   type SortableOrientation,
   type SortablePlace,
   type SortableRootProps,
-} from "@/components/ui/cilo/sortable/sortable";
+} from "@/components/cilo/sortable/sortable";
 
 // Every place in several lists names its list, typed by the value's keys.
 type SortableListsPlace<L extends string = string> = SortablePlace & {

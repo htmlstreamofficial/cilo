@@ -33,10 +33,10 @@ export const COMPONENT_NAME = /^(?!b-)[a-z][a-z0-9]*(?:-[a-z0-9]+)*$/;
 // another file imports it: <dir>/<name>.tsx.
 export const CILO_TARGET = "@components/cilo";
 export const CILO_IMPORT = "@/components/cilo";
-// A component's file installs in the shadcn directory of its type, under cilo/<component>/: a ui file sits
-// beside the stock ones and the packages they need (packages/ui in a monorepo), imported as such.
+// A component's file installs under cilo/<component>/ of its type's directory: a ui file beside the
+// blocks, apart from the stock primitives in aliases.ui; a hook in hooks, a helper in lib.
 export const COMPONENT_DIRS = {
-  "registry:ui": { target: "@ui/cilo", import: "@/components/ui/cilo" },
+  "registry:ui": { target: CILO_TARGET, import: CILO_IMPORT },
   "registry:hook": { target: "@hooks/cilo", import: "@/hooks/cilo" },
   "registry:lib": { target: "@lib/cilo", import: "@/lib/cilo" },
 } as const;

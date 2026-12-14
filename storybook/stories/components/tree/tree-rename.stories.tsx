@@ -17,12 +17,12 @@ import {
   TreeItemIndicator,
   TreeItemLabel,
   useTreeView,
-} from "@/components/ui/cilo/tree/tree";
-import type { TreeItems, TreeView } from "@/components/ui/cilo/tree/tree";
+} from "@/components/cilo/tree/tree";
+import type { TreeItems, TreeView } from "@/components/cilo/tree/tree";
 import {
   renameFeatures,
   TreeItemRename,
-} from "@/components/ui/cilo/tree/tree-rename";
+} from "@/components/cilo/tree/tree-rename";
 
 const FEATURES = renameFeatures();
 

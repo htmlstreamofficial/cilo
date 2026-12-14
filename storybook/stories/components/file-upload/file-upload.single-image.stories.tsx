@@ -11,8 +11,8 @@ import {
   FileUploadTrigger,
   useFileUpload,
   useFileUploadPreview,
-} from "@/components/ui/cilo/file-upload/file-upload";
-import type { FileUploadLabelsInput } from "@/components/ui/cilo/file-upload/file-upload";
+} from "@/components/cilo/file-upload/file-upload";
+import type { FileUploadLabelsInput } from "@/components/cilo/file-upload/file-upload";
 
 const PHOTO_LABELS: FileUploadLabelsInput = { list: "Profile photo" };
 

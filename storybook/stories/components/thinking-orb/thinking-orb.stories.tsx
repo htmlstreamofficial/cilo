@@ -1,9 +1,9 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 
 import { Badge } from "@/components/ui/badge";
-import { ThinkingOrb } from "@/components/ui/cilo/thinking-orb/thinking-orb";
-import type { ThinkingOrbState } from "@/components/ui/cilo/thinking-orb/thinking-orb";
-import { THINKING_ORB_STATES } from "@/components/ui/cilo/thinking-orb/thinking-orb-frames";
+import { ThinkingOrb } from "@/components/cilo/thinking-orb/thinking-orb";
+import type { ThinkingOrbState } from "@/components/cilo/thinking-orb/thinking-orb";
+import { THINKING_ORB_STATES } from "@/components/cilo/thinking-orb/thinking-orb-frames";
 
 const WORDS: Record<ThinkingOrbState, string> = {
   reading: "Reading",

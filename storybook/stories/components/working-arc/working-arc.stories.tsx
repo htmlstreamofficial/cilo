@@ -13,7 +13,7 @@ import {
   MessageScrollerProvider,
   MessageScrollerViewport,
 } from "@/components/ui/message-scroller";
-import { WorkingArc } from "@/components/ui/cilo/working-arc/working-arc";
+import { WorkingArc } from "@/components/cilo/working-arc/working-arc";
 
 // Each token as the disc's ground, its foreground for the letter and the arc's ink.
 const TOKENS = [

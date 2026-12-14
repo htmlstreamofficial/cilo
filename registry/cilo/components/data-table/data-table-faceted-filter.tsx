@@ -43,7 +43,7 @@ import {
   type DataTableFilterColumnMeta,
   type DataTableFilterProps,
   type DataTableRequires,
-} from "@/components/ui/cilo/data-table/data-table-types";
+} from "@/components/cilo/data-table/data-table-types";
 
 // Spread into `tableFeatures`: filtering, plus the per-column counts the options show.
 const facetedFilterFeatures = {

@@ -7,7 +7,7 @@ import {
 } from "./registry-resolver.ts";
 
 interface RegistryResolverOptions extends RegistryDirs {
-  // Installed files by import: what "@/components/cilo/<name>" or "@/components/ui/cilo/<component>/<file>" renders.
+  // Installed files by import: what "@/components/cilo/<name>" or "@/components/cilo/<component>/<file>" renders.
   blocks?: Record<string, string>;
 }
 

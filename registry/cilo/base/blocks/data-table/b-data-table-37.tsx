@@ -11,12 +11,12 @@ import {
 
 import { IconPlaceholder } from "@/lib/icon-placeholder";
 import { Badge } from "@/components/ui/badge";
-import { DataTable } from "@/components/ui/cilo/data-table/data-table";
+import { DataTable } from "@/components/cilo/data-table/data-table";
 import {
   createDragHandleColumn,
   DataTableDraggableRow,
   DataTableRowDnd,
-} from "@/components/ui/cilo/data-table/data-table-row-dnd";
+} from "@/components/cilo/data-table/data-table-row-dnd";
 
 interface Section {
   id: string;

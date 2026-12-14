@@ -19,12 +19,12 @@ import {
   TreeItemLabel,
   TreeItemStatus,
   useTreeView,
-} from "@/components/ui/cilo/tree/tree";
+} from "@/components/cilo/tree/tree";
 import type {
   TreeItems,
   TreeLabels,
   TreeView,
-} from "@/components/ui/cilo/tree/tree";
+} from "@/components/cilo/tree/tree";
 
 const FILES: TreeItems = {
   root: { name: "project", children: ["app", "components", "lib", "readme"] },

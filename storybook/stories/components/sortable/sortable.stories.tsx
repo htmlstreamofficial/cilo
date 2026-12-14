@@ -39,12 +39,12 @@ import {
   SortableItemHandle,
   SortableOverlay,
   useSortableItem,
-} from "@/components/ui/cilo/sortable/sortable";
+} from "@/components/cilo/sortable/sortable";
 import type {
   SortableActions,
   SortableChangeDetails,
   SortableTarget,
-} from "@/components/ui/cilo/sortable/sortable";
+} from "@/components/cilo/sortable/sortable";
 
 interface Task {
   id: string;

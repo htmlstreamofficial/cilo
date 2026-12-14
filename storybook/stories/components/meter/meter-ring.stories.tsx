@@ -9,7 +9,7 @@ import {
   MeterRingIndicator,
   MeterRingTrack,
   ProgressRing,
-} from "@/components/ui/cilo/meter/meter-ring";
+} from "@/components/cilo/meter/meter-ring";
 
 function Sizes() {
   return (

@@ -12,21 +12,21 @@ import {
 
 import { IconPlaceholder } from "@/lib/icon-placeholder";
 import { Input } from "@/components/ui/input";
-import { DataTable } from "@/components/ui/cilo/data-table/data-table";
+import { DataTable } from "@/components/cilo/data-table/data-table";
 import {
   DataTableActionBar,
   DataTableActionBarAction,
   actionBarFeatures,
-} from "@/components/ui/cilo/data-table/data-table-action-bar";
+} from "@/components/cilo/data-table/data-table-action-bar";
 import {
   groupedCell,
   groupingFeatures,
-} from "@/components/ui/cilo/data-table/data-table-grouping";
+} from "@/components/cilo/data-table/data-table-grouping";
 import {
   createSelectColumn,
   selectionFeatures,
-} from "@/components/ui/cilo/data-table/data-table-select-column";
-import { dataTableMeta } from "@/components/ui/cilo/data-table/data-table-types";
+} from "@/components/cilo/data-table/data-table-select-column";
+import { dataTableMeta } from "@/components/cilo/data-table/data-table-types";
 
 interface Payment {
   id: string;

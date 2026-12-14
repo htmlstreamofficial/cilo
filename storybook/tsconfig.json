@@ -15,7 +15,7 @@
     "paths": {
       "@/components/ui/*": ["../registry/shadcn/base/ui/*"],
       "@/registry/bases/*": ["../registry/shadcn/*"],
-      "@/components/ui/cilo/*": ["../registry/cilo/components/*"],
+      "@/components/cilo/*": ["../registry/cilo/components/*"],
       "@/hooks/cilo/*": ["../registry/cilo/components/*"],
       "@/lib/cilo/*": ["../registry/cilo/components/*"],
       "@/app/(create)/components/icon-placeholder": [

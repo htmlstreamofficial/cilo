@@ -10,14 +10,14 @@ import {
 import { IconPlaceholder } from "@/lib/icon-placeholder";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
+import { Skeleton } from "@/components/ui/skeleton";
 import {
   DataTable,
   DataTableBody,
   DataTableHeader,
-} from "@/components/ui/cilo/data-table/data-table";
-import { DataTableSkeleton } from "@/components/ui/cilo/data-table/data-table-skeleton";
-import { dataTableMeta } from "@/components/ui/cilo/data-table/data-table-types";
-import { Skeleton } from "@/components/ui/skeleton";
+} from "@/components/cilo/data-table/data-table";
+import { DataTableSkeleton } from "@/components/cilo/data-table/data-table-skeleton";
+import { dataTableMeta } from "@/components/cilo/data-table/data-table-types";
 
 type Invoice = {
   id: string;

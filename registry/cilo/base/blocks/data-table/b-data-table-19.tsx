@@ -7,22 +7,22 @@ import {
   useTable,
 } from "@tanstack/react-table";
 
+import { TableCell, TableHeader, TableRow } from "@/components/ui/table";
 import {
   DataTable,
   DataTableBody,
   DataTableHead,
   useDataTableContext,
-} from "@/components/ui/cilo/data-table/data-table";
+} from "@/components/cilo/data-table/data-table";
 import {
   DataTableActionBar,
   DataTableActionBarAction,
-} from "@/components/ui/cilo/data-table/data-table-action-bar";
+} from "@/components/cilo/data-table/data-table-action-bar";
 import {
   createSelectColumn,
   selectionFeatures,
-} from "@/components/ui/cilo/data-table/data-table-select-column";
-import { dataTableMeta } from "@/components/ui/cilo/data-table/data-table-types";
-import { TableCell, TableHeader, TableRow } from "@/components/ui/table";
+} from "@/components/cilo/data-table/data-table-select-column";
+import { dataTableMeta } from "@/components/cilo/data-table/data-table-types";
 
 type Product = {
   sku: string;

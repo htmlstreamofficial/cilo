@@ -5,6 +5,14 @@ import * as React from "react";
 import { IconPlaceholder } from "@/lib/icon-placeholder";
 import { Button } from "@/components/ui/button";
 import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuSeparator,
+  DropdownMenuShortcut,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
+import {
   Tree,
   TreeItem,
   TreeItemActions,
@@ -14,21 +22,13 @@ import {
   useTreeView,
   type TreeItems,
   type TreeMove,
-} from "@/components/ui/cilo/tree/tree";
+} from "@/components/cilo/tree/tree";
 import {
   sortableFeatures,
   TreeDragLine,
   TreeMoveAnnouncer,
   useTreeMove,
-} from "@/components/ui/cilo/tree/tree-sortable";
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuSeparator,
-  DropdownMenuShortcut,
-  DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
+} from "@/components/cilo/tree/tree-sortable";
 
 type Place = {
   parentId: string;

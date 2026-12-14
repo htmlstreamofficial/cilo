@@ -12,14 +12,14 @@ import {
   DataTable,
   DataTableBody,
   DataTableHeader,
-} from "@/components/ui/cilo/data-table/data-table";
+} from "@/components/cilo/data-table/data-table";
 import {
   DataTableColumnHeader,
   sortingFeatures,
-} from "@/components/ui/cilo/data-table/data-table-column-header";
-import { createRowPinColumn } from "@/components/ui/cilo/data-table/data-table-row-pinning";
-import { dataTableMeta } from "@/components/ui/cilo/data-table/data-table-types";
-import { DataTableVirtualBody } from "@/components/ui/cilo/data-table/data-table-virtual-body";
+} from "@/components/cilo/data-table/data-table-column-header";
+import { createRowPinColumn } from "@/components/cilo/data-table/data-table-row-pinning";
+import { dataTableMeta } from "@/components/cilo/data-table/data-table-types";
+import { DataTableVirtualBody } from "@/components/cilo/data-table/data-table-virtual-body";
 
 interface Payment {
   id: string;

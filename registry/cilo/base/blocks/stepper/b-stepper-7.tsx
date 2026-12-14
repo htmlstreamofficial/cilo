@@ -15,12 +15,12 @@ import {
   StepperTitle,
   StepperTrigger,
   useStepper,
-} from "@/components/ui/cilo/stepper/stepper";
+} from "@/components/cilo/stepper/stepper";
 import {
   StepperOverview,
   StepperOverviewContent,
   StepperOverviewTrigger,
-} from "@/components/ui/cilo/stepper/stepper-overview";
+} from "@/components/cilo/stepper/stepper-overview";
 
 type Step = {
   value: string;

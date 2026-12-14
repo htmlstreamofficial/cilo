@@ -11,8 +11,8 @@ import { cn } from "@/lib/utils";
 import {
   DataTable,
   DataTableHead,
-} from "@/components/ui/cilo/data-table/data-table";
-import { dataTableMeta } from "@/components/ui/cilo/data-table/data-table-types";
+} from "@/components/cilo/data-table/data-table";
+import { dataTableMeta } from "@/components/cilo/data-table/data-table-types";
 
 type Invoice = {
   invoice: string;

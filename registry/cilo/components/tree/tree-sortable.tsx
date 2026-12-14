@@ -26,14 +26,14 @@ import {
   useTreeContext,
   useTreeItemContext,
   withTreeCause,
-} from "@/components/ui/cilo/tree/tree";
+} from "@/components/cilo/tree/tree";
 import type {
   TreeChangeDetails,
   TreeMove,
   TreeNode,
   TreeView,
   TreeViewFeature,
-} from "@/components/ui/cilo/tree/tree";
+} from "@/components/cilo/tree/tree";
 
 type Controller = ReturnType<typeof treeViewInternals>;
 type Engine = TreeInstance<TreeNode>;

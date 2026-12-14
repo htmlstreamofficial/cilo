@@ -11,17 +11,17 @@ import {
   type DataTableUrlFormat,
 } from "@/lib/cilo/data-table/data-table-url-state";
 import { useDataTableUrlState } from "@/hooks/cilo/data-table/use-data-table-url-state";
-import { DataTable } from "@/components/ui/cilo/data-table/data-table";
+import { DataTable } from "@/components/cilo/data-table/data-table";
 import {
   advancedFilter,
   advancedFilterFeatures,
   DataTableFilterMenu,
-} from "@/components/ui/cilo/data-table/data-table-filter-menu";
+} from "@/components/cilo/data-table/data-table-filter-menu";
 import {
   DataTableSortMenu,
   multiSortFeatures,
-} from "@/components/ui/cilo/data-table/data-table-sort-menu";
-import { dataTableMeta } from "@/components/ui/cilo/data-table/data-table-types";
+} from "@/components/cilo/data-table/data-table-sort-menu";
+import { dataTableMeta } from "@/components/cilo/data-table/data-table-types";
 
 export interface Deal {
   id: string;

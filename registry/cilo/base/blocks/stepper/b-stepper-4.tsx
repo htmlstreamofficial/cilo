@@ -14,7 +14,7 @@ import {
   StepperSeparator,
   StepperTitle,
   StepperTrigger,
-} from "@/components/ui/cilo/stepper/stepper";
+} from "@/components/cilo/stepper/stepper";
 
 type Section = {
   value: string;

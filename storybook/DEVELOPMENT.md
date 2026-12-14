@@ -85,7 +85,7 @@ Inside the registry, imports are written exactly as a consumer's project reads t
 `shadcn add`. `.storybook/main.ts` and `registry-resolver.ts` map them back to the source:
 
 - `@/components/ui/<name>`, a stock primitive, resolves to `registry/shadcn/base/ui/`;
-- `@/components/cilo/<name>` (a block) and `@/components/ui/cilo/<component>/<file>`,
+- `@/components/cilo/<name>` (a block) and `@/components/cilo/<component>/<file>`,
   `@/hooks/cilo/…`, `@/lib/cilo/…` (a component's files) resolve through
   `.storybook/blocks.generated.json` to the item's source file;
 - any other `@/…` path (`@/lib/utils`, `@/blocks/…`, `@/hooks/…`) is tried in

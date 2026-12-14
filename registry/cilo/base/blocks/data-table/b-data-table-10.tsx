@@ -8,8 +8,8 @@ import {
 
 import { cn } from "@/lib/utils";
 import { Badge } from "@/components/ui/badge";
-import { DataTable } from "@/components/ui/cilo/data-table/data-table";
-import { dataTableMeta } from "@/components/ui/cilo/data-table/data-table-types";
+import { DataTable } from "@/components/cilo/data-table/data-table";
+import { dataTableMeta } from "@/components/cilo/data-table/data-table-types";
 
 type Status = "completed" | "in-progress" | "pending";
 type Priority = "high" | "medium" | "low";

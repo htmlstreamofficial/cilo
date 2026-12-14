@@ -1048,12 +1048,12 @@
         {
           "path": "registry/cilo/components/data-table/data-table.tsx",
           "type": "registry:ui",
-          "target": "@ui/cilo/data-table/data-table.tsx"
+          "target": "@components/cilo/data-table/data-table.tsx"
         },
         {
           "path": "registry/cilo/components/data-table/data-table-types.tsx",
           "type": "registry:ui",
-          "target": "@ui/cilo/data-table/data-table-types.tsx"
+          "target": "@components/cilo/data-table/data-table-types.tsx"
         }
       ],
       "meta": {
@@ -1079,7 +1079,7 @@
         {
           "path": "registry/cilo/components/data-table/data-table-column-header.tsx",
           "type": "registry:ui",
-          "target": "@ui/cilo/data-table/data-table-column-header.tsx"
+          "target": "@components/cilo/data-table/data-table-column-header.tsx"
         }
       ],
       "meta": {
@@ -1105,7 +1105,7 @@
         {
           "path": "registry/cilo/components/data-table/data-table-pagination.tsx",
           "type": "registry:ui",
-          "target": "@ui/cilo/data-table/data-table-pagination.tsx"
+          "target": "@components/cilo/data-table/data-table-pagination.tsx"
         }
       ],
       "meta": {
@@ -1131,7 +1131,7 @@
         {
           "path": "registry/cilo/components/data-table/data-table-view-options.tsx",
           "type": "registry:ui",
-          "target": "@ui/cilo/data-table/data-table-view-options.tsx"
+          "target": "@components/cilo/data-table/data-table-view-options.tsx"
         }
       ],
       "meta": {
@@ -1155,7 +1155,7 @@
         {
           "path": "registry/cilo/components/data-table/data-table-select-column.tsx",
           "type": "registry:ui",
-          "target": "@ui/cilo/data-table/data-table-select-column.tsx"
+          "target": "@components/cilo/data-table/data-table-select-column.tsx"
         }
       ],
       "meta": {
@@ -1182,7 +1182,7 @@
         {
           "path": "registry/cilo/components/data-table/data-table-toolbar.tsx",
           "type": "registry:ui",
-          "target": "@ui/cilo/data-table/data-table-toolbar.tsx"
+          "target": "@components/cilo/data-table/data-table-toolbar.tsx"
         }
       ],
       "meta": {
@@ -1210,7 +1210,7 @@
         {
           "path": "registry/cilo/components/data-table/data-table-faceted-filter.tsx",
           "type": "registry:ui",
-          "target": "@ui/cilo/data-table/data-table-faceted-filter.tsx"
+          "target": "@components/cilo/data-table/data-table-faceted-filter.tsx"
         }
       ],
       "meta": {
@@ -1234,7 +1234,7 @@
         {
           "path": "registry/cilo/components/data-table/data-table-toggle-filter.tsx",
           "type": "registry:ui",
-          "target": "@ui/cilo/data-table/data-table-toggle-filter.tsx"
+          "target": "@components/cilo/data-table/data-table-toggle-filter.tsx"
         }
       ],
       "meta": {
@@ -1259,7 +1259,7 @@
         {
           "path": "registry/cilo/components/data-table/data-table-skeleton.tsx",
           "type": "registry:ui",
-          "target": "@ui/cilo/data-table/data-table-skeleton.tsx"
+          "target": "@components/cilo/data-table/data-table-skeleton.tsx"
         }
       ],
       "meta": {
@@ -1287,7 +1287,7 @@
         {
           "path": "registry/cilo/components/data-table/data-table-date-filter.tsx",
           "type": "registry:ui",
-          "target": "@ui/cilo/data-table/data-table-date-filter.tsx"
+          "target": "@components/cilo/data-table/data-table-date-filter.tsx"
         }
       ],
       "meta": {
@@ -1317,7 +1317,7 @@
         {
           "path": "registry/cilo/components/data-table/data-table-range-filter.tsx",
           "type": "registry:ui",
-          "target": "@ui/cilo/data-table/data-table-range-filter.tsx"
+          "target": "@components/cilo/data-table/data-table-range-filter.tsx"
         }
       ],
       "meta": {
@@ -1342,7 +1342,7 @@
         {
           "path": "registry/cilo/components/data-table/data-table-boolean-filter.tsx",
           "type": "registry:ui",
-          "target": "@ui/cilo/data-table/data-table-boolean-filter.tsx"
+          "target": "@components/cilo/data-table/data-table-boolean-filter.tsx"
         }
       ],
       "meta": {
@@ -1367,7 +1367,7 @@
         {
           "path": "registry/cilo/components/data-table/data-table-row-actions.tsx",
           "type": "registry:ui",
-          "target": "@ui/cilo/data-table/data-table-row-actions.tsx"
+          "target": "@components/cilo/data-table/data-table-row-actions.tsx"
         }
       ],
       "meta": {
@@ -1393,7 +1393,7 @@
         {
           "path": "registry/cilo/components/data-table/data-table-action-bar.tsx",
           "type": "registry:ui",
-          "target": "@ui/cilo/data-table/data-table-action-bar.tsx"
+          "target": "@components/cilo/data-table/data-table-action-bar.tsx"
         }
       ],
       "meta": {
@@ -1417,7 +1417,7 @@
         {
           "path": "registry/cilo/components/data-table/data-table-export.tsx",
           "type": "registry:ui",
-          "target": "@ui/cilo/data-table/data-table-export.tsx"
+          "target": "@components/cilo/data-table/data-table-export.tsx"
         }
       ],
       "meta": {
@@ -1443,7 +1443,7 @@
         {
           "path": "registry/cilo/components/data-table/data-table-empty.tsx",
           "type": "registry:ui",
-          "target": "@ui/cilo/data-table/data-table-empty.tsx"
+          "target": "@components/cilo/data-table/data-table-empty.tsx"
         }
       ],
       "meta": {
@@ -1468,7 +1468,7 @@
         {
           "path": "registry/cilo/components/data-table/data-table-column-resizer.tsx",
           "type": "registry:ui",
-          "target": "@ui/cilo/data-table/data-table-column-resizer.tsx"
+          "target": "@components/cilo/data-table/data-table-column-resizer.tsx"
         }
       ],
       "meta": {
@@ -1493,7 +1493,7 @@
         {
           "path": "registry/cilo/components/data-table/data-table-pin-menu.tsx",
           "type": "registry:ui",
-          "target": "@ui/cilo/data-table/data-table-pin-menu.tsx"
+          "target": "@components/cilo/data-table/data-table-pin-menu.tsx"
         }
       ],
       "meta": {
@@ -1519,7 +1519,7 @@
         {
           "path": "registry/cilo/components/data-table/data-table-expand-column.tsx",
           "type": "registry:ui",
-          "target": "@ui/cilo/data-table/data-table-expand-column.tsx"
+          "target": "@components/cilo/data-table/data-table-expand-column.tsx"
         }
       ],
       "meta": {
@@ -1545,7 +1545,7 @@
         {
           "path": "registry/cilo/components/data-table/data-table-grouping.tsx",
           "type": "registry:ui",
-          "target": "@ui/cilo/data-table/data-table-grouping.tsx"
+          "target": "@components/cilo/data-table/data-table-grouping.tsx"
         }
       ],
       "meta": {
@@ -1571,7 +1571,7 @@
         {
           "path": "registry/cilo/components/data-table/data-table-row-pinning.tsx",
           "type": "registry:ui",
-          "target": "@ui/cilo/data-table/data-table-row-pinning.tsx"
+          "target": "@components/cilo/data-table/data-table-row-pinning.tsx"
         }
       ],
       "meta": {
@@ -1595,7 +1595,7 @@
         {
           "path": "registry/cilo/components/data-table/data-table-virtual-body.tsx",
           "type": "registry:ui",
-          "target": "@ui/cilo/data-table/data-table-virtual-body.tsx"
+          "target": "@components/cilo/data-table/data-table-virtual-body.tsx"
         }
       ],
       "meta": {
@@ -1624,7 +1624,7 @@
         {
           "path": "registry/cilo/components/data-table/data-table-row-dnd.tsx",
           "type": "registry:ui",
-          "target": "@ui/cilo/data-table/data-table-row-dnd.tsx"
+          "target": "@components/cilo/data-table/data-table-row-dnd.tsx"
         }
       ],
       "meta": {
@@ -1652,7 +1652,7 @@
         {
           "path": "registry/cilo/components/data-table/data-table-column-dnd.tsx",
           "type": "registry:ui",
-          "target": "@ui/cilo/data-table/data-table-column-dnd.tsx"
+          "target": "@components/cilo/data-table/data-table-column-dnd.tsx"
         }
       ],
       "meta": {
@@ -1683,7 +1683,7 @@
         {
           "path": "registry/cilo/components/data-table/data-table-sort-menu.tsx",
           "type": "registry:ui",
-          "target": "@ui/cilo/data-table/data-table-sort-menu.tsx"
+          "target": "@components/cilo/data-table/data-table-sort-menu.tsx"
         }
       ],
       "meta": {
@@ -1711,7 +1711,7 @@
         {
           "path": "registry/cilo/components/data-table/data-table-filter-menu.tsx",
           "type": "registry:ui",
-          "target": "@ui/cilo/data-table/data-table-filter-menu.tsx"
+          "target": "@components/cilo/data-table/data-table-filter-menu.tsx"
         }
       ],
       "meta": {
@@ -1736,7 +1736,7 @@
         {
           "path": "registry/cilo/components/data-table/data-table-editable-cell.tsx",
           "type": "registry:ui",
-          "target": "@ui/cilo/data-table/data-table-editable-cell.tsx"
+          "target": "@components/cilo/data-table/data-table-editable-cell.tsx"
         }
       ],
       "meta": {
@@ -1791,7 +1791,7 @@
         {
           "path": "registry/cilo/components/data-table/data-table-cell-selection.tsx",
           "type": "registry:ui",
-          "target": "@ui/cilo/data-table/data-table-cell-selection.tsx"
+          "target": "@components/cilo/data-table/data-table-cell-selection.tsx"
         }
       ],
       "meta": {
@@ -1815,7 +1815,7 @@
         {
           "path": "registry/cilo/components/stepper/stepper.tsx",
           "type": "registry:ui",
-          "target": "@ui/cilo/stepper/stepper.tsx"
+          "target": "@components/cilo/stepper/stepper.tsx"
         }
       ],
       "meta": {
@@ -1838,7 +1838,7 @@
         {
           "path": "registry/cilo/components/stepper/stepper-overview.tsx",
           "type": "registry:ui",
-          "target": "@ui/cilo/stepper/stepper-overview.tsx"
+          "target": "@components/cilo/stepper/stepper-overview.tsx"
         }
       ],
       "meta": {
@@ -1867,7 +1867,7 @@
         {
           "path": "registry/cilo/components/tree/tree.tsx",
           "type": "registry:ui",
-          "target": "@ui/cilo/tree/tree.tsx"
+          "target": "@components/cilo/tree/tree.tsx"
         }
       ],
       "meta": {
@@ -1892,7 +1892,7 @@
         {
           "path": "registry/cilo/components/tree/tree-checkbox.tsx",
           "type": "registry:ui",
-          "target": "@ui/cilo/tree/tree-checkbox.tsx"
+          "target": "@components/cilo/tree/tree-checkbox.tsx"
         }
       ],
       "meta": {
@@ -1918,7 +1918,7 @@
         {
           "path": "registry/cilo/components/tree/tree-rename.tsx",
           "type": "registry:ui",
-          "target": "@ui/cilo/tree/tree-rename.tsx"
+          "target": "@components/cilo/tree/tree-rename.tsx"
         }
       ],
       "meta": {
@@ -1945,7 +1945,7 @@
         {
           "path": "registry/cilo/components/tree/tree-sortable.tsx",
           "type": "registry:ui",
-          "target": "@ui/cilo/tree/tree-sortable.tsx"
+          "target": "@components/cilo/tree/tree-sortable.tsx"
         }
       ],
       "meta": {
@@ -1971,7 +1971,7 @@
         {
           "path": "registry/cilo/components/number-field/number-field.tsx",
           "type": "registry:ui",
-          "target": "@ui/cilo/number-field/number-field.tsx"
+          "target": "@components/cilo/number-field/number-field.tsx"
         }
       ],
       "meta": {
@@ -1995,7 +1995,7 @@
         {
           "path": "registry/cilo/components/meter/meter.tsx",
           "type": "registry:ui",
-          "target": "@ui/cilo/meter/meter.tsx"
+          "target": "@components/cilo/meter/meter.tsx"
         }
       ],
       "meta": {
@@ -2019,7 +2019,7 @@
         {
           "path": "registry/cilo/components/meter/meter-ring.tsx",
           "type": "registry:ui",
-          "target": "@ui/cilo/meter/meter-ring.tsx"
+          "target": "@components/cilo/meter/meter-ring.tsx"
         }
       ],
       "meta": {
@@ -2044,7 +2044,7 @@
         {
           "path": "registry/cilo/components/rating/rating.tsx",
           "type": "registry:ui",
-          "target": "@ui/cilo/rating/rating.tsx"
+          "target": "@components/cilo/rating/rating.tsx"
         }
       ],
       "meta": {
@@ -2072,7 +2072,7 @@
         {
           "path": "registry/cilo/components/file-upload/file-upload.tsx",
           "type": "registry:ui",
-          "target": "@ui/cilo/file-upload/file-upload.tsx"
+          "target": "@components/cilo/file-upload/file-upload.tsx"
         }
       ],
       "meta": {
@@ -2102,7 +2102,7 @@
         {
           "path": "registry/cilo/components/sortable/sortable.tsx",
           "type": "registry:ui",
-          "target": "@ui/cilo/sortable/sortable.tsx"
+          "target": "@components/cilo/sortable/sortable.tsx"
         }
       ],
       "meta": {
@@ -2127,7 +2127,7 @@
         {
           "path": "registry/cilo/components/sortable/sortable-lists.tsx",
           "type": "registry:ui",
-          "target": "@ui/cilo/sortable/sortable-lists.tsx"
+          "target": "@components/cilo/sortable/sortable-lists.tsx"
         }
       ],
       "meta": {
@@ -2147,12 +2147,12 @@
         {
           "path": "registry/cilo/components/thinking-orb/thinking-orb.tsx",
           "type": "registry:ui",
-          "target": "@ui/cilo/thinking-orb/thinking-orb.tsx"
+          "target": "@components/cilo/thinking-orb/thinking-orb.tsx"
         },
         {
           "path": "registry/cilo/components/thinking-orb/thinking-orb-frames.tsx",
           "type": "registry:ui",
-          "target": "@ui/cilo/thinking-orb/thinking-orb-frames.tsx"
+          "target": "@components/cilo/thinking-orb/thinking-orb-frames.tsx"
         }
       ],
       "meta": {
@@ -2172,7 +2172,7 @@
         {
           "path": "registry/cilo/components/beam/beam.tsx",
           "type": "registry:ui",
-          "target": "@ui/cilo/beam/beam.tsx"
+          "target": "@components/cilo/beam/beam.tsx"
         }
       ],
       "cssVars": {
@@ -2223,7 +2223,7 @@
         {
           "path": "registry/cilo/components/voice-glow/voice-glow.tsx",
           "type": "registry:ui",
-          "target": "@ui/cilo/voice-glow/voice-glow.tsx"
+          "target": "@components/cilo/voice-glow/voice-glow.tsx"
         }
       ],
       "meta": {
@@ -2243,7 +2243,7 @@
         {
           "path": "registry/cilo/components/working-arc/working-arc.tsx",
           "type": "registry:ui",
-          "target": "@ui/cilo/working-arc/working-arc.tsx"
+          "target": "@components/cilo/working-arc/working-arc.tsx"
         }
       ],
       "meta": {
@@ -2264,7 +2264,7 @@
         {
           "path": "registry/cilo/components/chat-composer/chat-composer.tsx",
           "type": "registry:ui",
-          "target": "@ui/cilo/chat-composer/chat-composer.tsx"
+          "target": "@components/cilo/chat-composer/chat-composer.tsx"
         }
       ],
       "meta": {
@@ -2285,7 +2285,7 @@
         {
           "path": "registry/cilo/components/voice-words/voice-words.tsx",
           "type": "registry:ui",
-          "target": "@ui/cilo/voice-words/voice-words.tsx"
+          "target": "@components/cilo/voice-words/voice-words.tsx"
         }
       ],
       "meta": {

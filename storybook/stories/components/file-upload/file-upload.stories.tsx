@@ -8,11 +8,11 @@ import {
   FileUploadDropzone,
   FileUploadList,
   useFileUpload,
-} from "@/components/ui/cilo/file-upload/file-upload";
+} from "@/components/cilo/file-upload/file-upload";
 import type {
   FileUploadEntry,
   FileUploadTransfer,
-} from "@/components/ui/cilo/file-upload/file-upload";
+} from "@/components/cilo/file-upload/file-upload";
 
 const TICK_MS = 250;
 const PROCESSING_MS = 900;

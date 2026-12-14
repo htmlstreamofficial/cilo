@@ -13,11 +13,6 @@ import {
 import { IconPlaceholder } from "@/lib/icon-placeholder";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
-import { DataTable } from "@/components/ui/cilo/data-table/data-table";
-import {
-  dataTableMeta,
-  getColumnMeta,
-} from "@/components/ui/cilo/data-table/data-table-types";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -25,6 +20,11 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
+import { DataTable } from "@/components/cilo/data-table/data-table";
+import {
+  dataTableMeta,
+  getColumnMeta,
+} from "@/components/cilo/data-table/data-table-types";
 
 type Order = {
   order: string;

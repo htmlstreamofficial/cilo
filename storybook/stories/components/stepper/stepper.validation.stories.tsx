@@ -21,7 +21,7 @@ import {
   StepperTitle,
   StepperTrigger,
   useStepper,
-} from "@/components/ui/cilo/stepper/stepper";
+} from "@/components/cilo/stepper/stepper";
 
 type Flags = Record<string, boolean>;
 

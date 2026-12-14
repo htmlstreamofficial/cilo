@@ -21,18 +21,18 @@ import {
   TreeItemIndicator,
   TreeItemLabel,
   useTreeView,
-} from "@/components/ui/cilo/tree/tree";
-import type { TreeItems, TreeMove } from "@/components/ui/cilo/tree/tree";
+} from "@/components/cilo/tree/tree";
+import type { TreeItems, TreeMove } from "@/components/cilo/tree/tree";
 import {
   checkboxFeatures,
   TreeItemCheckbox,
-} from "@/components/ui/cilo/tree/tree-checkbox";
+} from "@/components/cilo/tree/tree-checkbox";
 import {
   sortableFeatures,
   TreeDragHandle,
   TreeDragLine,
   useTreeMove,
-} from "@/components/ui/cilo/tree/tree-sortable";
+} from "@/components/cilo/tree/tree-sortable";
 
 const FEATURES = sortableFeatures();
 const CHECKBOX_FEATURES = [...checkboxFeatures(), ...sortableFeatures()];

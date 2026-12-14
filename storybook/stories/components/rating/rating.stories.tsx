@@ -17,8 +17,8 @@ import {
   RatingGroup,
   RatingItem,
   RatingValue,
-} from "@/components/ui/cilo/rating/rating";
-import type { RatingLabels } from "@/components/ui/cilo/rating/rating";
+} from "@/components/cilo/rating/rating";
+import type { RatingLabels } from "@/components/cilo/rating/rating";
 
 const STAY_WORDS = ["Terrible", "Poor", "Okay", "Good", "Great"];
 

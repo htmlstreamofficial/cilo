@@ -20,7 +20,7 @@
       "@/components/ui/*": ["./registry/shadcn/base/ui/*"],
       "@/registry/bases/*": ["./registry/shadcn/*"],
       // A component's files are imported where they install, in their type's folder under cilo/<component>/.
-      "@/components/ui/cilo/*": ["./registry/cilo/components/*"],
+      "@/components/cilo/*": ["./registry/cilo/components/*"],
       "@/hooks/cilo/*": ["./registry/cilo/components/*"],
       "@/lib/cilo/*": ["./registry/cilo/components/*"],
       "@/app/(create)/components/icon-placeholder": [

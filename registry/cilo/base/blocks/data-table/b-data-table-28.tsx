@@ -9,8 +9,8 @@ import {
 import { Line, LineChart, YAxis } from "recharts";
 
 import { ChartContainer, type ChartConfig } from "@/components/ui/chart";
-import { DataTable } from "@/components/ui/cilo/data-table/data-table";
-import { dataTableMeta } from "@/components/ui/cilo/data-table/data-table-types";
+import { DataTable } from "@/components/cilo/data-table/data-table";
+import { dataTableMeta } from "@/components/cilo/data-table/data-table-types";
 
 type Subcontractor = {
   name: string;

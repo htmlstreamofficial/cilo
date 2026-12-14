@@ -62,7 +62,7 @@ import {
   getColumnLabel,
   type DataTableInstance,
   type DataTableRequires,
-} from "@/components/ui/cilo/data-table/data-table-types";
+} from "@/components/cilo/data-table/data-table-types";
 
 // Spread into `tableFeatures`: client-side sorting by several columns, with the functions a
 // column's "auto" sort picks from (datetime, alphanumeric, text).

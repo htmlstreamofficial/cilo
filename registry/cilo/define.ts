@@ -74,7 +74,7 @@ function componentFolder(name: string, folders: readonly string[]): string {
 }
 
 // .tsx is a part's UI, use-*.ts a hook, any other .ts plain code; each lands in its type's
-// directory (COMPONENT_DIRS), so a ui file shares a workspace with its packages in a monorepo.
+// directory (COMPONENT_DIRS): the UI under components/cilo/, beside the blocks.
 function componentFileType(file: string): ComponentFileType {
   if (file.endsWith(".tsx")) return "registry:ui";
   if (/^use-[\w-]+\.ts$/.test(file)) return "registry:hook";

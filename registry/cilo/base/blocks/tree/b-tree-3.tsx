@@ -11,7 +11,7 @@ import {
   TreeItemLabel,
   useTreeView,
   type TreeItems,
-} from "@/components/ui/cilo/tree/tree";
+} from "@/components/cilo/tree/tree";
 
 type IconKey =
   | "text"

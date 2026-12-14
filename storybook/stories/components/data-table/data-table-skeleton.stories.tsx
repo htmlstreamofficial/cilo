@@ -14,9 +14,9 @@ import { Skeleton } from "@/components/ui/skeleton";
 import {
   DataTable,
   DataTableHeader,
-} from "@/components/ui/cilo/data-table/data-table";
-import { DataTableSkeleton } from "@/components/ui/cilo/data-table/data-table-skeleton";
-import { dataTableMeta } from "@/components/ui/cilo/data-table/data-table-types";
+} from "@/components/cilo/data-table/data-table";
+import { DataTableSkeleton } from "@/components/cilo/data-table/data-table-skeleton";
+import { dataTableMeta } from "@/components/cilo/data-table/data-table-types";
 
 interface Payment {
   id: string;

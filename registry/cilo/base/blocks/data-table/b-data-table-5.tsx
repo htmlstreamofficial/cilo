@@ -9,8 +9,8 @@ import {
   type RowSelectionState,
 } from "@tanstack/react-table";
 
-import { DataTable } from "@/components/ui/cilo/data-table/data-table";
-import { createSelectColumn } from "@/components/ui/cilo/data-table/data-table-select-column";
+import { DataTable } from "@/components/cilo/data-table/data-table";
+import { createSelectColumn } from "@/components/cilo/data-table/data-table-select-column";
 
 type Payment = {
   id: string;

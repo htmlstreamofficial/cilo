@@ -17,7 +17,7 @@ import {
   toSpreadsheetText,
   type DataTableColumn,
   type DataTableInstance,
-} from "@/components/ui/cilo/data-table/data-table-types";
+} from "@/components/cilo/data-table/data-table-types";
 
 interface DataTableCsvOptions<TFeatures extends TableFeatures> {
   // The downloaded file's name, ".csv" added when missing; "export.csv" by default.

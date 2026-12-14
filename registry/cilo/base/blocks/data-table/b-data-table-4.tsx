@@ -8,13 +8,13 @@ import {
   type ColumnFiltersState,
 } from "@tanstack/react-table";
 
-import { DataTable } from "@/components/ui/cilo/data-table/data-table";
-import { DataTableNoResults } from "@/components/ui/cilo/data-table/data-table-empty";
+import { DataTable } from "@/components/cilo/data-table/data-table";
+import { DataTableNoResults } from "@/components/cilo/data-table/data-table-empty";
 import {
   DataTableToolbar,
   filteringFeatures,
-} from "@/components/ui/cilo/data-table/data-table-toolbar";
-import { dataTableMeta } from "@/components/ui/cilo/data-table/data-table-types";
+} from "@/components/cilo/data-table/data-table-toolbar";
+import { dataTableMeta } from "@/components/cilo/data-table/data-table-types";
 
 type Payment = {
   id: string;

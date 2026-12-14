@@ -8,7 +8,7 @@ import {
   StepperSeparator,
   StepperTitle,
   StepperTrigger,
-} from "@/components/ui/cilo/stepper/stepper";
+} from "@/components/cilo/stepper/stepper";
 
 type Stage = {
   value: string;

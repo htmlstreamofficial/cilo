@@ -11,9 +11,9 @@ import { Badge } from "@/components/ui/badge";
 import {
   DataTable,
   DataTableHeader,
-} from "@/components/ui/cilo/data-table/data-table";
-import { dataTableMeta } from "@/components/ui/cilo/data-table/data-table-types";
-import { DataTableVirtualBody } from "@/components/ui/cilo/data-table/data-table-virtual-body";
+} from "@/components/cilo/data-table/data-table";
+import { dataTableMeta } from "@/components/cilo/data-table/data-table-types";
+import { DataTableVirtualBody } from "@/components/cilo/data-table/data-table-virtual-body";
 
 export type RequestMethod = "GET" | "POST" | "PATCH" | "DELETE";
 

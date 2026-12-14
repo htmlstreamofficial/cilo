@@ -9,8 +9,8 @@ import {
   FileUpload,
   FileUploadTrigger,
   useFileUpload,
-} from "@/components/ui/cilo/file-upload/file-upload";
-import type { FileUploadLabelsInput } from "@/components/ui/cilo/file-upload/file-upload";
+} from "@/components/cilo/file-upload/file-upload";
+import type { FileUploadLabelsInput } from "@/components/cilo/file-upload/file-upload";
 
 const INPUT_LABELS: FileUploadLabelsInput = { choose: "Choose file" };
 

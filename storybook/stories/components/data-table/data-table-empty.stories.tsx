@@ -7,16 +7,16 @@ import {
 
 import { IconPlaceholder } from "@/lib/icon-placeholder";
 import { Button } from "@/components/ui/button";
-import { DataTable } from "@/components/ui/cilo/data-table/data-table";
+import { DataTable } from "@/components/cilo/data-table/data-table";
 import {
   DataTableEmptyState,
   DataTableNoResults,
-} from "@/components/ui/cilo/data-table/data-table-empty";
+} from "@/components/cilo/data-table/data-table-empty";
 import {
   DataTableToolbar,
   filteringFeatures,
-} from "@/components/ui/cilo/data-table/data-table-toolbar";
-import { dataTableMeta } from "@/components/ui/cilo/data-table/data-table-types";
+} from "@/components/cilo/data-table/data-table-toolbar";
+import { dataTableMeta } from "@/components/cilo/data-table/data-table-types";
 
 interface Payment {
   id: string;

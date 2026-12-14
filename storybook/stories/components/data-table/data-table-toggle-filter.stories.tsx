@@ -6,15 +6,15 @@ import {
 } from "@tanstack/react-table";
 
 import { IconPlaceholder } from "@/lib/icon-placeholder";
-import { DataTable } from "@/components/ui/cilo/data-table/data-table";
+import { DataTable } from "@/components/cilo/data-table/data-table";
 import {
   DataTableToggleFilter,
   toggleFilterFeatures,
-} from "@/components/ui/cilo/data-table/data-table-toggle-filter";
+} from "@/components/cilo/data-table/data-table-toggle-filter";
 import {
   dataTableMeta,
   filterFn_facets,
-} from "@/components/ui/cilo/data-table/data-table-types";
+} from "@/components/cilo/data-table/data-table-types";
 
 interface Task {
   id: string;

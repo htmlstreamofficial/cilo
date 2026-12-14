@@ -7,6 +7,7 @@ import {
   AttachmentActions,
   AttachmentContent,
 } from "@/components/ui/attachment";
+import { FieldLegend, FieldSet } from "@/components/ui/field";
 import {
   FileUpload,
   FileUploadItem,
@@ -19,8 +20,7 @@ import {
   formatBytes,
   useFileUpload,
   type FileUploadEntry,
-} from "@/components/ui/cilo/file-upload/file-upload";
-import { FieldLegend, FieldSet } from "@/components/ui/field";
+} from "@/components/cilo/file-upload/file-upload";
 
 const LIMIT = 3;
 

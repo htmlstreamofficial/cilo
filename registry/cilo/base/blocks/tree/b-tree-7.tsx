@@ -12,11 +12,11 @@ import {
   TreeItemLabel,
   useTreeView,
   type TreeItems,
-} from "@/components/ui/cilo/tree/tree";
+} from "@/components/cilo/tree/tree";
 import {
   checkboxFeatures,
   TreeItemCheckbox,
-} from "@/components/ui/cilo/tree/tree-checkbox";
+} from "@/components/cilo/tree/tree-checkbox";
 
 const FEATURES = checkboxFeatures();
 

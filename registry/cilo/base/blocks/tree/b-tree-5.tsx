@@ -5,23 +5,6 @@ import * as React from "react";
 import { IconPlaceholder } from "@/lib/icon-placeholder";
 import { Button } from "@/components/ui/button";
 import {
-  Tree,
-  TreeItem,
-  TreeItemActions,
-  TreeItemGuides,
-  TreeItemIndicator,
-  TreeItemLabel,
-  useTreeView,
-  type TreeItems,
-  type TreeMove,
-} from "@/components/ui/cilo/tree/tree";
-import {
-  sortableFeatures,
-  TreeDragLine,
-  TreeMoveAnnouncer,
-  useTreeMove,
-} from "@/components/ui/cilo/tree/tree-sortable";
-import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuGroup,
@@ -31,6 +14,23 @@ import {
   DropdownMenuShortcut,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
+import {
+  Tree,
+  TreeItem,
+  TreeItemActions,
+  TreeItemGuides,
+  TreeItemIndicator,
+  TreeItemLabel,
+  useTreeView,
+  type TreeItems,
+  type TreeMove,
+} from "@/components/cilo/tree/tree";
+import {
+  sortableFeatures,
+  TreeDragLine,
+  TreeMoveAnnouncer,
+  useTreeMove,
+} from "@/components/cilo/tree/tree-sortable";
 
 type Place = {
   parentId: string;

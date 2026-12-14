@@ -8,26 +8,26 @@ import {
 } from "@tanstack/react-table";
 
 import { cn } from "@/lib/utils";
-import { DataTable } from "@/components/ui/cilo/data-table/data-table";
+import { DataTable } from "@/components/cilo/data-table/data-table";
 import {
   columnOrderFeatures,
   DataTableColumnDnd,
   withColumnDragHandle,
-} from "@/components/ui/cilo/data-table/data-table-column-dnd";
+} from "@/components/cilo/data-table/data-table-column-dnd";
 import {
   resizingFeatures,
   resizingOptions,
   withColumnResizer,
-} from "@/components/ui/cilo/data-table/data-table-column-resizer";
+} from "@/components/cilo/data-table/data-table-column-resizer";
 import {
   DataTableColumnPinMenu,
   pinningFeatures,
-} from "@/components/ui/cilo/data-table/data-table-pin-menu";
+} from "@/components/cilo/data-table/data-table-pin-menu";
 import {
   dataTableMeta,
   getColumnLabel,
   getColumnMeta,
-} from "@/components/ui/cilo/data-table/data-table-types";
+} from "@/components/cilo/data-table/data-table-types";
 
 interface Shipment {
   id: string;

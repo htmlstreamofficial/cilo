@@ -44,7 +44,7 @@ import {
   type DataTableColumnVariant,
   type DataTableInstance,
   type DataTableRequires,
-} from "@/components/ui/cilo/data-table/data-table-types";
+} from "@/components/cilo/data-table/data-table-types";
 
 // Spread into `tableFeatures`: column filtering and the row model that applies the rules.
 const advancedFilterFeatures = {

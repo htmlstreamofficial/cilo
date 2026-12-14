@@ -4,6 +4,8 @@ import * as React from "react";
 
 import { useIsMobile } from "@/hooks/use-mobile";
 import { Button } from "@/components/ui/button";
+import { Field, FieldError, FieldLabel } from "@/components/ui/field";
+import { Input } from "@/components/ui/input";
 import {
   Stepper,
   StepperContent,
@@ -15,9 +17,7 @@ import {
   StepperTitle,
   StepperTrigger,
   useStepper,
-} from "@/components/ui/cilo/stepper/stepper";
-import { Field, FieldError, FieldLabel } from "@/components/ui/field";
-import { Input } from "@/components/ui/input";
+} from "@/components/cilo/stepper/stepper";
 
 type Step = {
   value: string;

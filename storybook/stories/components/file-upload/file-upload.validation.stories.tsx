@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 
 import { Field, FieldLabel } from "@/components/ui/field";
-import { FileUpload } from "@/components/ui/cilo/file-upload/file-upload";
+import { FileUpload } from "@/components/cilo/file-upload/file-upload";
 
 const MB = 1024 * 1024;
 

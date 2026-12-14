@@ -6,16 +6,16 @@ import {
   type ColumnResizeMode,
 } from "@tanstack/react-table";
 
-import { DataTable } from "@/components/ui/cilo/data-table/data-table";
+import { DataTable } from "@/components/cilo/data-table/data-table";
 import {
   DataTableColumnHeader,
   sortingFeatures,
-} from "@/components/ui/cilo/data-table/data-table-column-header";
+} from "@/components/cilo/data-table/data-table-column-header";
 import {
   resizingFeatures,
   withColumnResizer,
-} from "@/components/ui/cilo/data-table/data-table-column-resizer";
-import { dataTableMeta } from "@/components/ui/cilo/data-table/data-table-types";
+} from "@/components/cilo/data-table/data-table-column-resizer";
+import { dataTableMeta } from "@/components/cilo/data-table/data-table-types";
 
 interface Payment {
   id: string;

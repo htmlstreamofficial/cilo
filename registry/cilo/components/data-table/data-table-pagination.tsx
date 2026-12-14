@@ -28,7 +28,7 @@ import {
   getCountedSelectedIds,
   type DataTableInstance,
   type DataTableRequires,
-} from "@/components/ui/cilo/data-table/data-table-types";
+} from "@/components/cilo/data-table/data-table-types";
 
 // Spread into `tableFeatures` to page rows in the browser.
 const paginationFeatures = {

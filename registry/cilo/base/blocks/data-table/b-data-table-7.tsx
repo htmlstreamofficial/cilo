@@ -8,11 +8,11 @@ import {
   type PaginationState,
 } from "@tanstack/react-table";
 
-import { DataTable } from "@/components/ui/cilo/data-table/data-table";
+import { DataTable } from "@/components/cilo/data-table/data-table";
 import {
   DataTablePagination,
   paginationFeatures,
-} from "@/components/ui/cilo/data-table/data-table-pagination";
+} from "@/components/cilo/data-table/data-table-pagination";
 
 type Order = {
   id: string;

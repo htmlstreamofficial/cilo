@@ -25,7 +25,7 @@ import {
   type DataTableFilterProps,
   type DataTableInstance,
   type DataTableRequires,
-} from "@/components/ui/cilo/data-table/data-table-types";
+} from "@/components/cilo/data-table/data-table-types";
 
 // Spread into `tableFeatures`: filtering on the client, with the function a text column's
 // "auto" filter resolves to, so the search box works on a string column as it is.

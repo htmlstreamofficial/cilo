@@ -11,14 +11,14 @@ import {
   useTable,
 } from "@tanstack/react-table";
 
-import { DataTable } from "@/components/ui/cilo/data-table/data-table";
-import { DataTableExportButton } from "@/components/ui/cilo/data-table/data-table-export";
+import { DataTable } from "@/components/cilo/data-table/data-table";
+import { DataTableExportButton } from "@/components/cilo/data-table/data-table-export";
 import {
   groupedCell,
   groupingFeatures,
-} from "@/components/ui/cilo/data-table/data-table-grouping";
-import { createSelectColumn } from "@/components/ui/cilo/data-table/data-table-select-column";
-import { dataTableMeta } from "@/components/ui/cilo/data-table/data-table-types";
+} from "@/components/cilo/data-table/data-table-grouping";
+import { createSelectColumn } from "@/components/cilo/data-table/data-table-select-column";
+import { dataTableMeta } from "@/components/cilo/data-table/data-table-types";
 
 interface Payment {
   id: string;

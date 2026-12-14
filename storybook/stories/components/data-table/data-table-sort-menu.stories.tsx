@@ -6,12 +6,12 @@ import {
   type SortingState,
 } from "@tanstack/react-table";
 
-import { DataTable } from "@/components/ui/cilo/data-table/data-table";
-import { dataTableMeta } from "@/components/ui/cilo/data-table/data-table-types";
+import { DataTable } from "@/components/cilo/data-table/data-table";
+import { dataTableMeta } from "@/components/cilo/data-table/data-table-types";
 import {
   DataTableSortMenu,
   multiSortFeatures,
-} from "@/components/ui/cilo/data-table/data-table-sort-menu";
+} from "@/components/cilo/data-table/data-table-sort-menu";
 
 interface Payment {
   id: string;

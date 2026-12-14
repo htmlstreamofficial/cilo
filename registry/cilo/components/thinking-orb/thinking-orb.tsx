@@ -15,7 +15,7 @@ import {
   thinkingOrbStep,
   type ThinkingOrbDetail,
   type ThinkingOrbState,
-} from "@/components/ui/cilo/thinking-orb/thinking-orb-frames";
+} from "@/components/cilo/thinking-orb/thinking-orb-frames";
 
 type ThinkingOrbProps = Omit<React.ComponentProps<"svg">, "children"> & {
   state?: ThinkingOrbState;

@@ -12,7 +12,8 @@ registry's source, the scripts that build it into installable JSON (`r/`), and a
 - **Cilo components**, a core plus optional parts (`data-table` and `data-table-pagination`, `tree` and
   `tree-checkbox`): data-table (TanStack Table), stepper, tree, number-field, meter, rating, file-upload, sortable,
   thinking-orb, beam, voice-glow, working-arc, chat-composer and voice-words. They install under
-  `components/ui/cilo/<component>/` (a hook under `hooks/cilo/<component>/`, a helper under `lib/cilo/<component>/`).
+  `components/cilo/<component>/`, beside the blocks and apart from the stock primitives (a hook under
+  `hooks/cilo/<component>/`, a helper under `lib/cilo/<component>/`).
 - **Palettes**: `cilo` (the default), `greige`, `neutral`, `stone`, `zinc`, `mauve`, `olive`, `mist`, `taupe`,
   `sand`, `slate` and `sage`. A palette sets light and dark color tokens; radius and geometry come from your shadcn
   style.
@@ -80,6 +81,9 @@ export default function PaymentsPage() {
   return <PaymentsDataTable />;
 }
 ```
+
+In a pnpm monorepo the CLI adds npm packages to the UI package while Cilo's files land in the app: add the item's
+packages to the app too (`pnpm --filter <app> add …`).
 
 A block keeps its sample content in typed constants at the top of its file: edit them to make it yours. To see
 what an item installs before adding it, or to find one:

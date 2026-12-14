@@ -25,7 +25,7 @@ import {
   useFileUpload,
   type FileUploadLabelsInput,
   type FileUploadRejection,
-} from "@/components/ui/cilo/file-upload/file-upload";
+} from "@/components/cilo/file-upload/file-upload";
 
 const MAX_BYTES = 25 * 1024 * 1024;
 

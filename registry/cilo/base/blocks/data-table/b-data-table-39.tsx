@@ -8,15 +8,15 @@ import {
 } from "@tanstack/react-table";
 
 import { IconPlaceholder } from "@/lib/icon-placeholder";
-import { DataTable } from "@/components/ui/cilo/data-table/data-table";
+import { DataTable } from "@/components/cilo/data-table/data-table";
 import {
   editableCell,
   editingFeatures,
-} from "@/components/ui/cilo/data-table/data-table-editable-cell";
+} from "@/components/cilo/data-table/data-table-editable-cell";
 import {
   dataTableMeta,
   type DataTableColumnOption,
-} from "@/components/ui/cilo/data-table/data-table-types";
+} from "@/components/cilo/data-table/data-table-types";
 
 export type ProductStatus = "active" | "draft" | "out-of-stock";
 

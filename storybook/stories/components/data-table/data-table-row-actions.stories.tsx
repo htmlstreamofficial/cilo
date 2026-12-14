@@ -6,13 +6,13 @@ import {
   useTable,
 } from "@tanstack/react-table";
 
-import { DataTable } from "@/components/ui/cilo/data-table/data-table";
+import { DataTable } from "@/components/cilo/data-table/data-table";
 import {
   createActionsColumn,
   type DataTableRowAction,
   type DataTableRowActionItem,
-} from "@/components/ui/cilo/data-table/data-table-row-actions";
-import { dataTableMeta } from "@/components/ui/cilo/data-table/data-table-types";
+} from "@/components/cilo/data-table/data-table-row-actions";
+import { dataTableMeta } from "@/components/cilo/data-table/data-table-types";
 
 interface Task {
   id: string;

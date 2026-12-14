@@ -13,7 +13,7 @@ import {
 
 import { Checkbox } from "@/components/ui/checkbox";
 
-import type { DataTableRequires } from "@/components/ui/cilo/data-table/data-table-types";
+import type { DataTableRequires } from "@/components/cilo/data-table/data-table-types";
 
 // Spread into `tableFeatures` to let rows be selected.
 const selectionFeatures = { rowSelectionFeature };

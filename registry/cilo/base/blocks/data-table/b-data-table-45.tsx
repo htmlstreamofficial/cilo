@@ -8,16 +8,16 @@ import {
 } from "@tanstack/react-table";
 
 import { Badge } from "@/components/ui/badge";
-import { DataTable } from "@/components/ui/cilo/data-table/data-table";
+import { DataTable } from "@/components/cilo/data-table/data-table";
 import {
   DataTablePagination,
   paginationFeatures,
-} from "@/components/ui/cilo/data-table/data-table-pagination";
+} from "@/components/cilo/data-table/data-table-pagination";
 import {
   createRowPinColumn,
   rowPinningFeatures,
-} from "@/components/ui/cilo/data-table/data-table-row-pinning";
-import { dataTableMeta } from "@/components/ui/cilo/data-table/data-table-types";
+} from "@/components/cilo/data-table/data-table-row-pinning";
+import { dataTableMeta } from "@/components/cilo/data-table/data-table-types";
 
 export type Severity = "SEV1" | "SEV2" | "SEV3" | "SEV4";
 

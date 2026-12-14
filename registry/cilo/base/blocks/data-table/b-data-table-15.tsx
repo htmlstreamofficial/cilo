@@ -12,12 +12,12 @@ import {
   DataTable,
   DataTableBody,
   DataTableHeader,
-} from "@/components/ui/cilo/data-table/data-table";
+} from "@/components/cilo/data-table/data-table";
 import {
   DataTableExpandButton,
   expandingFeatures,
-} from "@/components/ui/cilo/data-table/data-table-expand-column";
-import { dataTableMeta } from "@/components/ui/cilo/data-table/data-table-types";
+} from "@/components/cilo/data-table/data-table-expand-column";
+import { dataTableMeta } from "@/components/cilo/data-table/data-table-types";
 
 type Line = {
   name: string;

@@ -37,7 +37,7 @@ import {
   type DataTableFilterColumnMeta,
   type DataTableFilterProps,
   type DataTableRequires,
-} from "@/components/ui/cilo/data-table/data-table-types";
+} from "@/components/cilo/data-table/data-table-types";
 
 // Spread into `tableFeatures`: filtering, plus the column's own min and max for the scale.
 const rangeFilterFeatures = {

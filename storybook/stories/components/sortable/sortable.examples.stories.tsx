@@ -27,14 +27,14 @@ import {
   SortableItemHandle,
   SortableOverlay,
   useSortableItem,
-} from "@/components/ui/cilo/sortable/sortable";
-import type { SortableTarget } from "@/components/ui/cilo/sortable/sortable";
+} from "@/components/cilo/sortable/sortable";
+import type { SortableTarget } from "@/components/cilo/sortable/sortable";
 import {
   SortableList,
   SortableListContent,
   SortableListEmpty,
   SortableLists,
-} from "@/components/ui/cilo/sortable/sortable-lists";
+} from "@/components/cilo/sortable/sortable-lists";
 
 interface Section {
   id: string;

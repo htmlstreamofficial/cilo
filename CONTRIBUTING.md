@@ -44,7 +44,7 @@ report in the blocks.
   phosphor names end in `Icon`), and a file that draws icons starts with `"use client"`.
 - Colors are theme tokens only. A status color (`success`, `warning`, `info`) goes through the block's `cssVars`.
 - Imports follow the shadcn CLI's alias rules: `@/components/ui/<stock>`, `@/hooks/<stock>`, `@/lib/utils`, a Cilo
-  component's files under `@/components/ui/cilo/<component>/`, and nothing relative but a file of the item's own.
+  component's files under `@/components/cilo/<component>/`, and nothing relative but a file of the item's own.
 - Add a story under `storybook/stories/<family>/`.
 
 ## Cilo components

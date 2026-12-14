@@ -11,39 +11,39 @@ import {
 import { IconPlaceholder } from "@/lib/icon-placeholder";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { DataTable } from "@/components/ui/cilo/data-table/data-table";
+import { DataTable } from "@/components/cilo/data-table/data-table";
 import {
   DataTableColumnHeader,
   sortingFeatures,
-} from "@/components/ui/cilo/data-table/data-table-column-header";
+} from "@/components/cilo/data-table/data-table-column-header";
 import {
   facetedFilter,
   facetedFilterFeatures,
-} from "@/components/ui/cilo/data-table/data-table-faceted-filter";
+} from "@/components/cilo/data-table/data-table-faceted-filter";
 import {
   DataTablePagination,
   paginationFeatures,
-} from "@/components/ui/cilo/data-table/data-table-pagination";
+} from "@/components/cilo/data-table/data-table-pagination";
 import {
   DataTableRowActions,
   type DataTableRowAction,
-} from "@/components/ui/cilo/data-table/data-table-row-actions";
+} from "@/components/cilo/data-table/data-table-row-actions";
 import {
   createSelectColumn,
   selectionFeatures,
-} from "@/components/ui/cilo/data-table/data-table-select-column";
+} from "@/components/cilo/data-table/data-table-select-column";
 import {
   DataTableToolbar,
   filteringFeatures,
-} from "@/components/ui/cilo/data-table/data-table-toolbar";
+} from "@/components/cilo/data-table/data-table-toolbar";
 import {
   dataTableMeta,
   type DataTableColumnOption,
-} from "@/components/ui/cilo/data-table/data-table-types";
+} from "@/components/cilo/data-table/data-table-types";
 import {
   DataTableViewOptions,
   visibilityFeatures,
-} from "@/components/ui/cilo/data-table/data-table-view-options";
+} from "@/components/cilo/data-table/data-table-view-options";
 
 interface Task {
   id: string;

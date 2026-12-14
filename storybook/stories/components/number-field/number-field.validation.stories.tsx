@@ -16,7 +16,7 @@ import {
   NumberFieldGroup,
   NumberFieldIncrement,
   NumberFieldInput,
-} from "@/components/ui/cilo/number-field/number-field";
+} from "@/components/cilo/number-field/number-field";
 
 const MIN_GUESTS = 1;
 const MAX_GUESTS = 8;

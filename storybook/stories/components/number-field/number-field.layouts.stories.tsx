@@ -18,8 +18,8 @@ import {
   NumberFieldIncrement,
   NumberFieldInput,
   NumberFieldStepper,
-} from "@/components/ui/cilo/number-field/number-field";
-import type { NumberFieldLabels } from "@/components/ui/cilo/number-field/number-field";
+} from "@/components/cilo/number-field/number-field";
+import type { NumberFieldLabels } from "@/components/cilo/number-field/number-field";
 
 const QUANTITY_LABELS: Partial<NumberFieldLabels> = {
   increment: "Increase quantity",

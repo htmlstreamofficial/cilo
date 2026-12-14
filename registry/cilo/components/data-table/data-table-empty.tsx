@@ -14,14 +14,14 @@ import {
   EmptyMedia,
   EmptyTitle,
 } from "@/components/ui/empty";
-import { useDataTableCoreContext } from "@/components/ui/cilo/data-table/data-table";
+import { useDataTableCoreContext } from "@/components/cilo/data-table/data-table";
 import {
   type DataTableReactTable,
   asDataTable,
   isFilterSet,
   type DataTableInstance,
   type DataTableRequires,
-} from "@/components/ui/cilo/data-table/data-table-types";
+} from "@/components/cilo/data-table/data-table-types";
 
 interface DataTableEmptyStateProps extends Omit<
   React.ComponentProps<typeof Empty>,

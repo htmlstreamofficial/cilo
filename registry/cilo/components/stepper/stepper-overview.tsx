@@ -13,7 +13,7 @@ import {
 import {
   useStepper,
   useStepperArrival,
-} from "@/components/ui/cilo/stepper/stepper";
+} from "@/components/cilo/stepper/stepper";
 
 type CollapsibleProps = React.ComponentProps<typeof Collapsible>;
 

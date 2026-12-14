@@ -21,7 +21,7 @@ import {
   asDataTable,
   getColumnLabel,
   type DataTableRequires,
-} from "@/components/ui/cilo/data-table/data-table-types";
+} from "@/components/cilo/data-table/data-table-types";
 
 // Spread into `tableFeatures` for a table that shows DataTableViewOptions.
 const visibilityFeatures = { columnVisibilityFeature };

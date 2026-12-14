@@ -30,7 +30,7 @@ import {
   getColumnMeta,
   type DataTableColumn,
   type DataTableRequires,
-} from "@/components/ui/cilo/data-table/data-table-types";
+} from "@/components/cilo/data-table/data-table-types";
 
 // Spread into `tableFeatures`: client-side sorting with the functions a column's "auto"
 // sort picks from (datetime, alphanumeric, text).

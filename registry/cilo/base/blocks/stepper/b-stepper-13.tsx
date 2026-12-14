@@ -5,6 +5,7 @@ import * as React from "react";
 import { IconPlaceholder } from "@/lib/icon-placeholder";
 import { useIsMobile } from "@/hooks/use-mobile";
 import { Button } from "@/components/ui/button";
+import { Spinner } from "@/components/ui/spinner";
 import {
   Stepper,
   StepperContent,
@@ -17,8 +18,7 @@ import {
   StepperTitle,
   StepperTrigger,
   useStepper,
-} from "@/components/ui/cilo/stepper/stepper";
-import { Spinner } from "@/components/ui/spinner";
+} from "@/components/cilo/stepper/stepper";
 
 type Row = {
   label: string;

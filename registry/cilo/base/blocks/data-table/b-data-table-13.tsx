@@ -12,15 +12,15 @@ import {
 
 import { IconPlaceholder } from "@/lib/icon-placeholder";
 import { Button } from "@/components/ui/button";
-import { DataTable } from "@/components/ui/cilo/data-table/data-table";
+import { DataTable } from "@/components/cilo/data-table/data-table";
 import {
   DataTableColumnHeader,
   sortingFeatures,
-} from "@/components/ui/cilo/data-table/data-table-column-header";
+} from "@/components/cilo/data-table/data-table-column-header";
 import {
   dataTableMeta,
   getColumnLabel,
-} from "@/components/ui/cilo/data-table/data-table-types";
+} from "@/components/cilo/data-table/data-table-types";
 
 type Payment = {
   id: string;

@@ -3,8 +3,8 @@ import * as React from "react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 
 import { Button } from "@/components/ui/button";
-import { Tree, useTreeView } from "@/components/ui/cilo/tree/tree";
-import type { TreeItems } from "@/components/ui/cilo/tree/tree";
+import { Tree, useTreeView } from "@/components/cilo/tree/tree";
+import type { TreeItems } from "@/components/cilo/tree/tree";
 
 const ROOT: TreeItems = {
   root: { name: "", children: ["drive", "shared", "trash"] },

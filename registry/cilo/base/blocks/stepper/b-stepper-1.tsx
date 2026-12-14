@@ -18,7 +18,7 @@ import {
   StepperTrigger,
   useStepper,
   useStepperItem,
-} from "@/components/ui/cilo/stepper/stepper";
+} from "@/components/cilo/stepper/stepper";
 
 type Step = {
   value: string;

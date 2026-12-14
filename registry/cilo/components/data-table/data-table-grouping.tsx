@@ -44,7 +44,7 @@ import {
   asDataTable,
   getColumnLabel,
   type DataTableRequires,
-} from "@/components/ui/cilo/data-table/data-table-types";
+} from "@/components/cilo/data-table/data-table-types";
 
 // Spread into `tableFeatures`: grouping, the rows each group expands to, and every stock
 // aggregation, so a column's `aggregationFn` may name any of them ("auto" picks sum or extent).

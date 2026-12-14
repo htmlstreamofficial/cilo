@@ -35,13 +35,13 @@ import { cn } from "@/lib/utils";
 import { IconPlaceholder } from "@/lib/icon-placeholder";
 import { Button } from "@/components/ui/button";
 
-import { DataTableRow } from "@/components/ui/cilo/data-table/data-table";
+import { DataTableRow } from "@/components/cilo/data-table/data-table";
 import {
   type DataTableReactTable,
   asDataTable,
   type DataTableInstance,
   type DataTableRowComponent,
-} from "@/components/ui/cilo/data-table/data-table-types";
+} from "@/components/cilo/data-table/data-table-types";
 
 interface DataTableRowDndProps<
   TFeatures extends TableFeatures,

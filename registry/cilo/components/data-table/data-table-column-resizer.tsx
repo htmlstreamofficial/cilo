@@ -16,12 +16,12 @@ import {
 
 import { cn } from "@/lib/utils";
 
-import { useDataTablePartContext } from "@/components/ui/cilo/data-table/data-table";
+import { useDataTablePartContext } from "@/components/cilo/data-table/data-table";
 import {
   getColumnLabel,
   type DataTableReactTable,
   type DataTableRequires,
-} from "@/components/ui/cilo/data-table/data-table-types";
+} from "@/components/cilo/data-table/data-table-types";
 
 // Spread into `tableFeatures`: column widths and the drag that changes them.
 const resizingFeatures = { columnSizingFeature, columnResizingFeature };

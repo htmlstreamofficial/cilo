@@ -6,13 +6,13 @@ import {
   useTable,
 } from "@tanstack/react-table";
 
-import { DataTable } from "@/components/ui/cilo/data-table/data-table";
+import { DataTable } from "@/components/cilo/data-table/data-table";
 import {
   DataTableGroupingMenu,
   groupedCell,
   groupingFeatures,
-} from "@/components/ui/cilo/data-table/data-table-grouping";
-import { dataTableMeta } from "@/components/ui/cilo/data-table/data-table-types";
+} from "@/components/cilo/data-table/data-table-grouping";
+import { dataTableMeta } from "@/components/cilo/data-table/data-table-types";
 
 export interface Sale {
   id: string;

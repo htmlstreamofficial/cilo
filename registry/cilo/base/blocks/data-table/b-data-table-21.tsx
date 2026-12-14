@@ -12,8 +12,8 @@ import {
   DataTable,
   DataTableCell,
   DataTableHead,
-} from "@/components/ui/cilo/data-table/data-table";
-import { dataTableMeta } from "@/components/ui/cilo/data-table/data-table-types";
+} from "@/components/cilo/data-table/data-table";
+import { dataTableMeta } from "@/components/cilo/data-table/data-table-types";
 
 type Order = {
   id: string;

@@ -179,10 +179,8 @@ function assertNoStyleMarkers(item: RegistryItem, where: string) {
   }
 }
 
-// The CLI maps these imports to the consumer's aliases by rule; any other form would install
-// fine and fail to resolve in their project. An item may also import a file an item it depends
-// on installs, and a file of its own, as shadcn's dashboard-01 does: a component's by its alias, since
-// packages/ui's NodeNext resolution refuses an extensionless relative import.
+// Only imports the CLI maps to the consumer's aliases by rule, or a file this item or a declared
+// dependency installs, by the import that reaches it: any other form fails in their project.
 function assertCanonicalImports(
   item: RegistryItem,
   modulesOf: (name: string) => string[],
@@ -196,25 +194,9 @@ function assertCanonicalImports(
       return name ? modulesOf(name) : [];
     }),
   ];
-  const appSide = [
-    COMPONENT_DIRS["registry:hook"],
-    COMPONENT_DIRS["registry:lib"],
-  ];
-  const bad = (item.files ?? []).flatMap((file) => {
-    // A component's ui file lands in packages/ui in a monorepo: its hooks and lib land in the app.
-    const ui = file.target?.startsWith(
-      `${COMPONENT_DIRS["registry:ui"].target}/`,
-    );
-
-    return nonCanonicalImports(file.content ?? "", {
-      modules: ui
-        ? modules.filter(
-            (module) =>
-              !appSide.some((dir) => module.startsWith(`${dir.import}/`)),
-          )
-        : modules,
-    });
-  });
+  const bad = (item.files ?? []).flatMap((file) =>
+    nonCanonicalImports(file.content ?? "", { modules }),
+  );
 
   if (bad.length > 0) {
     throw new Error(
@@ -540,7 +522,7 @@ function assertIconDependency(item: RegistryItem, where: string) {
 }
 
 // The files of ours an item installs, as another item imports them (@/components/cilo/b-card-1,
-// @/components/ui/cilo/data-table/data-table).
+// @/components/cilo/data-table/data-table).
 function installedFiles(item: { files?: { target?: string }[] }): string[] {
   return (item.files ?? []).flatMap((file) => {
     const specifier = importOfTarget(file.target);
@@ -550,7 +532,7 @@ function installedFiles(item: { files?: { target?: string }[] }): string[] {
 }
 
 // A component's file installs into its component's folder of its type's directory as it is named in the
-// source (a ui file under @ui/cilo/<component>/, beside its packages in a monorepo); a block, flat.
+// source (a ui file under @components/cilo/<component>/); a block, flat in @components/cilo/.
 function assertComponentTargets(item: RegistryItem, where: string) {
   const root = `${componentDir()}/`;
   for (const file of item.files ?? []) {
@@ -570,9 +552,9 @@ function assertComponentTargets(item: RegistryItem, where: string) {
         : !dir || file.target !== `${dir.target}/${component}`
     )
       throw new Error(
-        `${where}/${item.name}: ${file.path} must install at <@ui|@hooks|@lib>/cilo/<component>/<file> by its type from ${root}<component>/<file>, not at ${file.target}`,
+        `${where}/${item.name}: ${file.path} must install at <@components|@hooks|@lib>/cilo/<component>/<file> by its type from ${root}<component>/<file>, not at ${file.target}`,
       );
-    // packages/ui exports its components folder as .tsx only: a plain .ts there resolves nowhere.
+    // componentFileType makes every .tsx ui and every .ts a hook or lib: a ui .ts was declared by hand.
     if (dir === COMPONENT_DIRS["registry:ui"] && !file.path.endsWith(".tsx"))
       throw new Error(
         `${where}/${item.name}: ${file.path} — a component's ui file is .tsx (a .ts is its hook or lib)`,

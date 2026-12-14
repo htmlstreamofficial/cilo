@@ -26,7 +26,7 @@ export interface ItemSpec {
 }
 
 // One part of a component: its files sit in registry/cilo/components/<component>/ and install, as they are, into
-// cilo/<component>/ of their type's folder; a part imports another's as @/components/ui/cilo/<component>/<file>.
+// cilo/<component>/ of their type's folder; a part imports another's as @/components/cilo/<component>/<file>.
 export interface ComponentSpec {
   title: string;
   description: string;

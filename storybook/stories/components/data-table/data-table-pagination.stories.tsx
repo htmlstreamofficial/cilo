@@ -9,12 +9,12 @@ import {
 } from "@tanstack/react-table";
 
 import { Checkbox } from "@/components/ui/checkbox";
-import { DataTable } from "@/components/ui/cilo/data-table/data-table";
+import { DataTable } from "@/components/cilo/data-table/data-table";
 import {
   DataTablePagination,
   manualPaginationFeatures,
   paginationFeatures,
-} from "@/components/ui/cilo/data-table/data-table-pagination";
+} from "@/components/cilo/data-table/data-table-pagination";
 
 interface Order {
   id: string;

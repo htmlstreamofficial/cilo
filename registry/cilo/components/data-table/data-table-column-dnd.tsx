@@ -50,7 +50,7 @@ import {
   type DataTableColumn,
   type DataTableInstance,
   type DataTableRequires,
-} from "@/components/ui/cilo/data-table/data-table-types";
+} from "@/components/cilo/data-table/data-table-types";
 
 // Spread into `tableFeatures` to let columns be reordered.
 const columnOrderFeatures = { columnOrderingFeature };

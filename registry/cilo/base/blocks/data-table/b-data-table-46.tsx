@@ -7,23 +7,23 @@ import {
   useTable,
 } from "@tanstack/react-table";
 
-import { DataTable } from "@/components/ui/cilo/data-table/data-table";
+import { DataTable } from "@/components/cilo/data-table/data-table";
 import {
   DataTableColumnHeader,
   sortingFeatures,
-} from "@/components/ui/cilo/data-table/data-table-column-header";
+} from "@/components/cilo/data-table/data-table-column-header";
 import {
   facetedFilter,
   facetedFilterFeatures,
-} from "@/components/ui/cilo/data-table/data-table-faceted-filter";
+} from "@/components/cilo/data-table/data-table-faceted-filter";
 import {
   DataTableToolbar,
   filteringFeatures,
-} from "@/components/ui/cilo/data-table/data-table-toolbar";
+} from "@/components/cilo/data-table/data-table-toolbar";
 import {
   dataTableMeta,
   type DataTableColumnOption,
-} from "@/components/ui/cilo/data-table/data-table-types";
+} from "@/components/cilo/data-table/data-table-types";
 
 interface Shift {
   id: string;

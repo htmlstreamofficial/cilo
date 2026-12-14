@@ -30,7 +30,7 @@ import {
   type DataTableFilterColumnMeta,
   type DataTableFilterProps,
   type DataTableRequires,
-} from "@/components/ui/cilo/data-table/data-table-types";
+} from "@/components/cilo/data-table/data-table-types";
 
 // Spread into `tableFeatures`: column filtering and the row model that applies it.
 const dateFilterFeatures = {

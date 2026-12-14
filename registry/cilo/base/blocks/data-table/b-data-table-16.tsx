@@ -7,18 +7,18 @@ import {
   useTable,
 } from "@tanstack/react-table";
 
+import { TableHead } from "@/components/ui/table";
 import {
   DataTable,
   DataTableBody,
   DataTableHeader,
   DataTableRow,
-} from "@/components/ui/cilo/data-table/data-table";
-import { groupingFeatures } from "@/components/ui/cilo/data-table/data-table-grouping";
+} from "@/components/cilo/data-table/data-table";
+import { groupingFeatures } from "@/components/cilo/data-table/data-table-grouping";
 import {
   dataTableMeta,
   type DataTableRowComponent,
-} from "@/components/ui/cilo/data-table/data-table-types";
-import { TableHead } from "@/components/ui/table";
+} from "@/components/cilo/data-table/data-table-types";
 
 type Order = {
   id: string;

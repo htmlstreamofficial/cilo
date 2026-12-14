@@ -13,15 +13,15 @@ import {
   MessageScrollerProvider,
   MessageScrollerViewport,
 } from "@/components/ui/message-scroller";
-import { Beam } from "@/components/ui/cilo/beam/beam";
+import { Beam } from "@/components/cilo/beam/beam";
 import {
   ChatComposer,
   ChatComposerAddon,
   ChatComposerInput,
   ChatComposerSend,
   ChatComposerTextarea,
-} from "@/components/ui/cilo/chat-composer/chat-composer";
-import type { ChatComposerVariant } from "@/components/ui/cilo/chat-composer/chat-composer";
+} from "@/components/cilo/chat-composer/chat-composer";
+import type { ChatComposerVariant } from "@/components/cilo/chat-composer/chat-composer";
 
 type Line = { id: string; role: "user" | "assistant"; text: string };
 

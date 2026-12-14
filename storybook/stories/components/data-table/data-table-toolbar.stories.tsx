@@ -7,20 +7,20 @@ import {
 } from "@tanstack/react-table";
 
 import { Button } from "@/components/ui/button";
-import { DataTable } from "@/components/ui/cilo/data-table/data-table";
+import { DataTable } from "@/components/cilo/data-table/data-table";
 import {
   advancedFilter,
   advancedFilterFeatures,
   DataTableFilterMenu,
-} from "@/components/ui/cilo/data-table/data-table-filter-menu";
+} from "@/components/cilo/data-table/data-table-filter-menu";
 import {
   DataTableToolbar,
   filteringFeatures,
-} from "@/components/ui/cilo/data-table/data-table-toolbar";
+} from "@/components/cilo/data-table/data-table-toolbar";
 import {
   dataTableMeta,
   type DataTableFilterProps,
-} from "@/components/ui/cilo/data-table/data-table-types";
+} from "@/components/cilo/data-table/data-table-types";
 
 interface Payment {
   id: string;

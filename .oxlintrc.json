@@ -8,7 +8,7 @@
   "settings": {
     "shadcn": {
       "ui": "@/components/ui",
-      "componentImports": ["^@/components/ui/cilo/[^/]+/"],
+      "componentImports": ["^@/components/cilo/[^/]+/"],
       "ignoreImports": ["^recharts$"]
     }
   },

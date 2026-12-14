@@ -8,27 +8,27 @@ import {
   type ColumnPinningState,
 } from "@tanstack/react-table";
 
-import { DataTable } from "@/components/ui/cilo/data-table/data-table";
+import { DataTable } from "@/components/cilo/data-table/data-table";
 import {
   columnOrderFeatures,
   DataTableColumnDnd,
   withColumnDragHandle,
-} from "@/components/ui/cilo/data-table/data-table-column-dnd";
+} from "@/components/cilo/data-table/data-table-column-dnd";
 import {
   DataTableColumnHeader,
   sortingFeatures,
-} from "@/components/ui/cilo/data-table/data-table-column-header";
-import { pinningFeatures } from "@/components/ui/cilo/data-table/data-table-pin-menu";
+} from "@/components/cilo/data-table/data-table-column-header";
+import { pinningFeatures } from "@/components/cilo/data-table/data-table-pin-menu";
 import {
   createDragHandleColumn,
   DataTableDraggableRow,
   DataTableRowDnd,
-} from "@/components/ui/cilo/data-table/data-table-row-dnd";
+} from "@/components/cilo/data-table/data-table-row-dnd";
 import {
   createSelectColumn,
   selectionFeatures,
-} from "@/components/ui/cilo/data-table/data-table-select-column";
-import { dataTableMeta } from "@/components/ui/cilo/data-table/data-table-types";
+} from "@/components/cilo/data-table/data-table-select-column";
+import { dataTableMeta } from "@/components/cilo/data-table/data-table-types";
 
 interface Payment {
   id: string;

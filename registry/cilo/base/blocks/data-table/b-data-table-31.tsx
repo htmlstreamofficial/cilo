@@ -14,16 +14,16 @@ import { Button } from "@/components/ui/button";
 import {
   DataTable,
   DataTableHead,
-} from "@/components/ui/cilo/data-table/data-table";
+} from "@/components/cilo/data-table/data-table";
 import {
   DataTablePagination,
   paginationFeatures,
-} from "@/components/ui/cilo/data-table/data-table-pagination";
+} from "@/components/cilo/data-table/data-table-pagination";
 import {
   createSelectColumn,
   selectionFeatures,
-} from "@/components/ui/cilo/data-table/data-table-select-column";
-import { dataTableMeta } from "@/components/ui/cilo/data-table/data-table-types";
+} from "@/components/cilo/data-table/data-table-select-column";
+import { dataTableMeta } from "@/components/cilo/data-table/data-table-types";
 
 type Order = {
   id: string;

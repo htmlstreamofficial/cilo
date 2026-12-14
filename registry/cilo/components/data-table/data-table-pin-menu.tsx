@@ -24,7 +24,7 @@ import {
   asDataTableColumn,
   getColumnLabel,
   type DataTableRequires,
-} from "@/components/ui/cilo/data-table/data-table-types";
+} from "@/components/cilo/data-table/data-table-types";
 
 // Spread into `tableFeatures`: column pinning, the sizes a pinned column's sticky offset is
 // computed from, and visibility, whose visible cells follow the pinned order.

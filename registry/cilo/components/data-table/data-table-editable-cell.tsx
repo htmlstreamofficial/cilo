@@ -26,12 +26,12 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 
-import { useDataTablePartContext } from "@/components/ui/cilo/data-table/data-table";
+import { useDataTablePartContext } from "@/components/cilo/data-table/data-table";
 import {
   getColumnLabel,
   type DataTableColumnOption,
   type DataTableReactTable,
-} from "@/components/ui/cilo/data-table/data-table-types";
+} from "@/components/cilo/data-table/data-table-types";
 
 // The one cell being edited, by its row's and its column's id.
 interface DataTableEditingCell {

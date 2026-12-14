@@ -6,22 +6,22 @@ import {
   useTable,
 } from "@tanstack/react-table";
 
-import { DataTable } from "@/components/ui/cilo/data-table/data-table";
+import { DataTable } from "@/components/cilo/data-table/data-table";
 import {
   cellSelectionFeatures,
   cellSelectionTableProps,
   DataTableCellSelection,
   DataTableSelectableCell,
-} from "@/components/ui/cilo/data-table/data-table-cell-selection";
+} from "@/components/cilo/data-table/data-table-cell-selection";
 import {
   editableCell,
   editingFeatures,
-} from "@/components/ui/cilo/data-table/data-table-editable-cell";
+} from "@/components/cilo/data-table/data-table-editable-cell";
 import {
   DataTablePagination,
   paginationFeatures,
-} from "@/components/ui/cilo/data-table/data-table-pagination";
-import { dataTableMeta } from "@/components/ui/cilo/data-table/data-table-types";
+} from "@/components/cilo/data-table/data-table-pagination";
+import { dataTableMeta } from "@/components/cilo/data-table/data-table-types";
 
 interface Payment {
   id: string;

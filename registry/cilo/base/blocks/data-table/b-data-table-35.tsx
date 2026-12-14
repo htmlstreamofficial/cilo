@@ -18,25 +18,25 @@ import {
   DataTable,
   DataTableBody,
   DataTableHeader,
-} from "@/components/ui/cilo/data-table/data-table";
+} from "@/components/cilo/data-table/data-table";
 import {
   DataTableColumnHeader,
   manualSortingFeatures,
-} from "@/components/ui/cilo/data-table/data-table-column-header";
+} from "@/components/cilo/data-table/data-table-column-header";
 import {
   DataTableEmptyState,
   DataTableNoResults,
-} from "@/components/ui/cilo/data-table/data-table-empty";
+} from "@/components/cilo/data-table/data-table-empty";
 import {
   DataTablePagination,
   manualPaginationFeatures,
-} from "@/components/ui/cilo/data-table/data-table-pagination";
-import { DataTableSkeleton } from "@/components/ui/cilo/data-table/data-table-skeleton";
+} from "@/components/cilo/data-table/data-table-pagination";
+import { DataTableSkeleton } from "@/components/cilo/data-table/data-table-skeleton";
 import {
   DataTableToolbar,
   manualFilteringFeatures,
-} from "@/components/ui/cilo/data-table/data-table-toolbar";
-import { dataTableMeta } from "@/components/ui/cilo/data-table/data-table-types";
+} from "@/components/cilo/data-table/data-table-toolbar";
+import { dataTableMeta } from "@/components/cilo/data-table/data-table-types";
 
 export type Customer = {
   id: string;

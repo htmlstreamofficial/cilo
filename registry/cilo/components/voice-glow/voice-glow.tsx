@@ -3,7 +3,7 @@
 import * as React from "react";
 
 import { cn } from "@/lib/utils";
-import type { BeamPaint } from "@/components/ui/cilo/beam/beam";
+import type { BeamPaint } from "@/components/cilo/beam/beam";
 
 type VoiceGlowState = "rest" | "listen" | "think" | "speak";
 

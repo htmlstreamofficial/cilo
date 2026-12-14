@@ -11,17 +11,17 @@ import {
 } from "@tanstack/react-table";
 
 import { Button } from "@/components/ui/button";
-import { DataTable } from "@/components/ui/cilo/data-table/data-table";
-import { DataTableNoResults } from "@/components/ui/cilo/data-table/data-table-empty";
+import { DataTable } from "@/components/cilo/data-table/data-table";
+import { DataTableNoResults } from "@/components/cilo/data-table/data-table-empty";
 import {
   createSelectColumn,
   selectionFeatures,
-} from "@/components/ui/cilo/data-table/data-table-select-column";
+} from "@/components/cilo/data-table/data-table-select-column";
 import {
   DataTableToolbar,
   filteringFeatures,
-} from "@/components/ui/cilo/data-table/data-table-toolbar";
-import { dataTableMeta } from "@/components/ui/cilo/data-table/data-table-types";
+} from "@/components/cilo/data-table/data-table-toolbar";
+import { dataTableMeta } from "@/components/cilo/data-table/data-table-types";
 
 type Product = {
   sku: string;

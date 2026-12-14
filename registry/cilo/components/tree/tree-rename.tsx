@@ -13,8 +13,8 @@ import {
   useTreeContext,
   useTreeItemContext,
   withTreeCause,
-} from "@/components/ui/cilo/tree/tree";
-import type { TreeNode, TreeViewFeature } from "@/components/ui/cilo/tree/tree";
+} from "@/components/cilo/tree/tree";
+import type { TreeNode, TreeViewFeature } from "@/components/cilo/tree/tree";
 
 type Controller = ReturnType<typeof treeViewInternals>;
 

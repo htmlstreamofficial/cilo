@@ -7,14 +7,14 @@ import {
   type ColumnFiltersState,
 } from "@tanstack/react-table";
 
-import { DataTable } from "@/components/ui/cilo/data-table/data-table";
+import { DataTable } from "@/components/cilo/data-table/data-table";
 import {
   advancedFilter,
   advancedFilterFeatures,
   DataTableFilterMenu,
   type DataTableFilterMenuMeta,
-} from "@/components/ui/cilo/data-table/data-table-filter-menu";
-import type { DataTableColumnMeta } from "@/components/ui/cilo/data-table/data-table-types";
+} from "@/components/cilo/data-table/data-table-filter-menu";
+import type { DataTableColumnMeta } from "@/components/cilo/data-table/data-table-types";
 
 interface Order {
   id: string;

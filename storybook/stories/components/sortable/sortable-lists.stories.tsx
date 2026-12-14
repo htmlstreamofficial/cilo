@@ -33,18 +33,18 @@ import {
   SortableItemHandle,
   SortableOverlay,
   useSortableItem,
-} from "@/components/ui/cilo/sortable/sortable";
+} from "@/components/cilo/sortable/sortable";
 import type {
   SortableLabels,
   SortableTarget,
-} from "@/components/ui/cilo/sortable/sortable";
+} from "@/components/cilo/sortable/sortable";
 import {
   SortableList,
   SortableListContent,
   SortableListEmpty,
   SortableLists,
-} from "@/components/ui/cilo/sortable/sortable-lists";
-import type { SortableListsChangeDetails } from "@/components/ui/cilo/sortable/sortable-lists";
+} from "@/components/cilo/sortable/sortable-lists";
+import type { SortableListsChangeDetails } from "@/components/cilo/sortable/sortable-lists";
 
 interface Task {
   id: string;

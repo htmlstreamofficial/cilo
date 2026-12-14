@@ -6,25 +6,25 @@ import {
   useTable,
 } from "@tanstack/react-table";
 
-import { DataTable } from "@/components/ui/cilo/data-table/data-table";
+import { DataTable } from "@/components/cilo/data-table/data-table";
 import {
   booleanFilter,
   booleanFilterFeatures,
-} from "@/components/ui/cilo/data-table/data-table-boolean-filter";
+} from "@/components/cilo/data-table/data-table-boolean-filter";
 import {
   dateFilterFeatures,
   dateRangeFilter,
-} from "@/components/ui/cilo/data-table/data-table-date-filter";
-import { DataTableNoResults } from "@/components/ui/cilo/data-table/data-table-empty";
+} from "@/components/cilo/data-table/data-table-date-filter";
+import { DataTableNoResults } from "@/components/cilo/data-table/data-table-empty";
 import {
   numberRangeFilter,
   rangeFilterFeatures,
-} from "@/components/ui/cilo/data-table/data-table-range-filter";
+} from "@/components/cilo/data-table/data-table-range-filter";
 import {
   DataTableToolbar,
   filteringFeatures,
-} from "@/components/ui/cilo/data-table/data-table-toolbar";
-import { dataTableMeta } from "@/components/ui/cilo/data-table/data-table-types";
+} from "@/components/cilo/data-table/data-table-toolbar";
+import { dataTableMeta } from "@/components/cilo/data-table/data-table-types";
 
 interface Session {
   id: string;

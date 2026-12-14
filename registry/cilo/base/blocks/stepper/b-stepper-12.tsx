@@ -14,7 +14,7 @@ import {
   StepperSeparator,
   StepperTitle,
   StepperTrigger,
-} from "@/components/ui/cilo/stepper/stepper";
+} from "@/components/cilo/stepper/stepper";
 
 // Titles name each step's action; the marker is hidden from assistive technology, so the
 // description says the state in words, short enough for four steps on one row from md up.

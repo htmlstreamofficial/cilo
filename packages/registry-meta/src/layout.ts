@@ -33,8 +33,8 @@ interface InstalledFiles {
   files?: { path: string; target?: string }[];
 }
 
-// The import that reaches a file of ours by its target: a block's "@components/cilo/<name>.tsx" is
-// "@/components/cilo/<name>", a component file's "@ui/cilo/<component>/<file>" "@/components/ui/cilo/<component>/<file>".
+// The import that reaches a file of ours by its target: "@components/cilo/<name>.tsx" (a block) and
+// "@components/cilo/<component>/<file>.tsx" (a component) drop the extension under "@/components/cilo".
 export function importOfTarget(target: string | undefined): string | undefined {
   const dirs = [
     { target: CILO_TARGET, import: CILO_IMPORT },

@@ -10,8 +10,8 @@ import {
   useDataTableContext,
   type DataTableContextValue,
   type DataTableSlots,
-} from "@/components/ui/cilo/data-table/data-table";
-import { withoutCellState } from "@/components/ui/cilo/data-table/data-table-types";
+} from "@/components/cilo/data-table/data-table";
+import { withoutCellState } from "@/components/cilo/data-table/data-table-types";
 
 interface DataTableVirtualBodyProps {
   // A row's height before it is drawn: exact for fixed rows, a guess with `measure`.

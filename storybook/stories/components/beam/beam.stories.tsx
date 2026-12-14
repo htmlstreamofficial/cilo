@@ -11,8 +11,8 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import { InputGroup, InputGroupInput } from "@/components/ui/input-group";
-import { Beam } from "@/components/ui/cilo/beam/beam";
-import type { BeamPaint } from "@/components/ui/cilo/beam/beam";
+import { Beam } from "@/components/cilo/beam/beam";
+import type { BeamPaint } from "@/components/cilo/beam/beam";
 
 const PAINTS: BeamPaint[] = ["halo", "aurora", "ember", "mint"];
 

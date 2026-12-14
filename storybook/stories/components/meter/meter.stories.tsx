@@ -1,10 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 
-import {
-  Meter,
-  MeterLabel,
-  MeterValue,
-} from "@/components/ui/cilo/meter/meter";
+import { Meter, MeterLabel, MeterValue } from "@/components/cilo/meter/meter";
 
 interface ReadingArgs {
   value: number;

@@ -15,8 +15,8 @@ import {
   FileUploadItemRemove,
   FileUploadItemReplace,
   FileUploadList,
-} from "@/components/ui/cilo/file-upload/file-upload";
-import type { FileUploadLabelsInput } from "@/components/ui/cilo/file-upload/file-upload";
+} from "@/components/cilo/file-upload/file-upload";
+import type { FileUploadLabelsInput } from "@/components/cilo/file-upload/file-upload";
 
 const GALLERY_LABELS: FileUploadLabelsInput = {
   dropzone: "Drop photos here",
