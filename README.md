@@ -1,4 +1,6 @@
 # Cilo
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-htmlstreamofficial-cilo-c50e517e/badge.svg)](https://www.tensorblock.co/mcp/servers/github-htmlstreamofficial-cilo-c50e517e)
+
 
 Cilo is an open-source [shadcn](https://ui.shadcn.com) registry for projects on **Base UI**: React blocks you install
 as source with the shadcn CLI, Cilo components built from parts, and color palettes. This repository holds the
