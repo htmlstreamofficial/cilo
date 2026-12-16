@@ -2139,8 +2139,9 @@
       "name": "thinking-orb",
       "type": "registry:ui",
       "title": "Thinking Orb",
-      "description": "An animated orb of dots that shows an agent at work: reading, writing, working and more, ending in a tick, a cross or an exclamation mark. Drawn in the text colour, beside a status label.",
+      "description": "An animated orb of dots that shows an agent at work: thinking, searching, reading, writing and eight more states, ending in a tick, a cross or an exclamation mark. Drawn in the text colour.",
       "registryDependencies": [
+        "@cilo/beam",
         "utils"
       ],
       "files": [
@@ -2290,6 +2291,222 @@
       ],
       "meta": {
         "component": "voice-words"
+      }
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "event-calendar",
+      "type": "registry:ui",
+      "title": "Event Calendar",
+      "description": "An event calendar's core: your events in one time zone, a toolbar and navigation, and the one commit where moves, resizes and new events made by pointer, touch or keyboard are checked.",
+      "docs": "Cilo's event calendar pins @dnd-kit/core to exactly 6.3.1, since it cancels a refused grab inside the engine's sensors: if this project had another version, its own drag and drop now runs on 6.3.1. Keep that version when you update other packages.",
+      "registryDependencies": [
+        "button",
+        "toggle-group",
+        "utils"
+      ],
+      "dependencies": [
+        "@dnd-kit/core@6.3.1",
+        "@date-fns/tz",
+        "date-fns",
+        "@base-ui/react",
+        "class-variance-authority"
+      ],
+      "files": [
+        {
+          "path": "registry/cilo/components/event-calendar/event-calendar.tsx",
+          "type": "registry:ui",
+          "target": "@components/cilo/event-calendar/event-calendar.tsx"
+        }
+      ],
+      "meta": {
+        "component": "event-calendar"
+      }
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "event-calendar-time-grid",
+      "type": "registry:ui",
+      "title": "Event Calendar Time Grid",
+      "description": "The event calendar's day, days and week view: hours in a scrolling grid, an all-day lane, overlaps side by side, a now line, resources as columns or lanes, drag to move, resize and create.",
+      "registryDependencies": [
+        "@cilo/event-calendar",
+        "scroll-area",
+        "utils"
+      ],
+      "dependencies": [
+        "@base-ui/react",
+        "class-variance-authority"
+      ],
+      "files": [
+        {
+          "path": "registry/cilo/components/event-calendar/event-calendar-time-grid.tsx",
+          "type": "registry:ui",
+          "target": "@components/cilo/event-calendar/event-calendar-time-grid.tsx"
+        }
+      ],
+      "meta": {
+        "component": "event-calendar"
+      }
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "event-calendar-month",
+      "type": "registry:ui",
+      "title": "Event Calendar Month",
+      "description": "The event calendar's month view: weeks of day cells, events and multi-day bars in lanes, \"N more\" opening a popover, off days, drag to another day and grid keys across months.",
+      "registryDependencies": [
+        "@cilo/event-calendar",
+        "popover",
+        "utils"
+      ],
+      "dependencies": [
+        "@base-ui/react",
+        "class-variance-authority"
+      ],
+      "files": [
+        {
+          "path": "registry/cilo/components/event-calendar/event-calendar-month.tsx",
+          "type": "registry:ui",
+          "target": "@components/cilo/event-calendar/event-calendar-month.tsx"
+        }
+      ],
+      "meta": {
+        "component": "event-calendar"
+      }
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "event-calendar-agenda",
+      "type": "registry:ui",
+      "title": "Event Calendar Agenda",
+      "description": "The event calendar's agenda: the range's days in order as a list or as columns, each day's events with their times, a multi-day event once, a now rule, empty days on request.",
+      "registryDependencies": [
+        "@cilo/event-calendar",
+        "utils"
+      ],
+      "dependencies": [
+        "@base-ui/react",
+        "class-variance-authority"
+      ],
+      "files": [
+        {
+          "path": "registry/cilo/components/event-calendar/event-calendar-agenda.tsx",
+          "type": "registry:ui",
+          "target": "@components/cilo/event-calendar/event-calendar-agenda.tsx"
+        }
+      ],
+      "meta": {
+        "component": "event-calendar"
+      }
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "event-calendar-year",
+      "type": "registry:ui",
+      "title": "Event Calendar Year",
+      "description": "A year of days as a heat grid, twelve small months or weeks of weekday rows: five levels, closed, pencilled and dimmed days, today and a chosen day. It works on its own, without the calendar.",
+      "registryDependencies": [
+        "utils"
+      ],
+      "dependencies": [
+        "@date-fns/tz",
+        "date-fns",
+        "@base-ui/react",
+        "class-variance-authority"
+      ],
+      "files": [
+        {
+          "path": "registry/cilo/components/event-calendar/event-calendar-year.tsx",
+          "type": "registry:ui",
+          "target": "@components/cilo/event-calendar/event-calendar-year.tsx"
+        }
+      ],
+      "meta": {
+        "component": "event-calendar"
+      }
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "payment-card",
+      "type": "registry:ui",
+      "title": "Payment Card",
+      "description": "A payment card drawn in CSS: a face with chip, number, holder, expiry and brand, or a 40x26 mini for rows and fields, in five tones or any colour. Use it to show a saved or typed card.",
+      "registryDependencies": [
+        "utils"
+      ],
+      "dependencies": [
+        "class-variance-authority"
+      ],
+      "files": [
+        {
+          "path": "registry/cilo/components/payment-card/payment-card.tsx",
+          "type": "registry:ui",
+          "target": "@components/cilo/payment-card/payment-card.tsx"
+        }
+      ],
+      "cssVars": {
+        "light": {
+          "payment-card-navy": "oklch(0.2959 0.0585 263.13)",
+          "payment-card-navy-glow": "oklch(0.3527 0.0766 262.60)",
+          "payment-card-navy-quiet": "oklch(0.6946 0.0474 264.20)",
+          "payment-card-sea": "oklch(0.3416 0.0464 190.89)",
+          "payment-card-sea-glow": "oklch(0.4066 0.0556 191.75)",
+          "payment-card-sea-quiet": "oklch(0.7128 0.0407 188.13)",
+          "payment-card-plum": "oklch(0.2981 0.0674 320.14)",
+          "payment-card-plum-glow": "oklch(0.3519 0.0786 320.42)",
+          "payment-card-plum-quiet": "oklch(0.7147 0.0544 323.03)",
+          "payment-card-slate": "oklch(0.3812 0.0262 261.62)",
+          "payment-card-slate-glow": "oklch(0.4341 0.0320 264.16)",
+          "payment-card-slate-quiet": "oklch(0.7393 0.0221 261.75)",
+          "payment-card-rust": "oklch(0.3236 0.0502 34.83)",
+          "payment-card-rust-glow": "oklch(0.3767 0.0576 35.53)",
+          "payment-card-rust-quiet": "oklch(0.7181 0.0484 36.73)",
+          "payment-card-chip": "oklch(0.8067 0.0900 88.10)"
+        },
+        "dark": {
+          "payment-card-navy": "oklch(0.2959 0.0585 263.13)",
+          "payment-card-navy-glow": "oklch(0.3527 0.0766 262.60)",
+          "payment-card-navy-quiet": "oklch(0.6946 0.0474 264.20)",
+          "payment-card-sea": "oklch(0.3416 0.0464 190.89)",
+          "payment-card-sea-glow": "oklch(0.4066 0.0556 191.75)",
+          "payment-card-sea-quiet": "oklch(0.7128 0.0407 188.13)",
+          "payment-card-plum": "oklch(0.2981 0.0674 320.14)",
+          "payment-card-plum-glow": "oklch(0.3519 0.0786 320.42)",
+          "payment-card-plum-quiet": "oklch(0.7147 0.0544 323.03)",
+          "payment-card-slate": "oklch(0.3812 0.0262 261.62)",
+          "payment-card-slate-glow": "oklch(0.4341 0.0320 264.16)",
+          "payment-card-slate-quiet": "oklch(0.7393 0.0221 261.75)",
+          "payment-card-rust": "oklch(0.3236 0.0502 34.83)",
+          "payment-card-rust-glow": "oklch(0.3767 0.0576 35.53)",
+          "payment-card-rust-quiet": "oklch(0.7181 0.0484 36.73)",
+          "payment-card-chip": "oklch(0.8067 0.0900 88.10)"
+        }
+      },
+      "meta": {
+        "component": "payment-card"
+      }
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "payment-card-brands",
+      "type": "registry:ui",
+      "title": "Payment Card Brands",
+      "description": "Visa, Mastercard, American Express and Discover marks in their own colours, for a payment card's brand slot or beside a card's name. Use them to name a card's network.",
+      "registryDependencies": [
+        "@cilo/payment-card",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/cilo/components/payment-card/payment-card-brands.tsx",
+          "type": "registry:ui",
+          "target": "@components/cilo/payment-card/payment-card-brands.tsx"
+        }
+      ],
+      "meta": {
+        "component": "payment-card",
+        "main": "PaymentCardVisa"
       }
     },
     {

@@ -8,8 +8,14 @@ import { ThinkingOrb } from "@/components/cilo/thinking-orb/thinking-orb";
 import type { ThinkingOrbState } from "@/components/cilo/thinking-orb/thinking-orb";
 
 const WORDS: Record<ThinkingOrbState, string> = {
+  thinking: "Thinking it over",
+  planning: "Planning the steps",
+  searching: "Searching the notes",
   reading: "Reading the brief",
-  writing: "Writing the summary",
+  writing: "Writing a reply",
+  saving: "Saving to memory",
+  listening: "Listening",
+  waiting: "Standing by",
   working: "Working on the draft",
   asking: "Needs your answer",
   done: "Done",

@@ -6,17 +6,23 @@ import type { ThinkingOrbState } from "@/components/cilo/thinking-orb/thinking-o
 import { THINKING_ORB_STATES } from "@/components/cilo/thinking-orb/thinking-orb-frames";
 
 const WORDS: Record<ThinkingOrbState, string> = {
+  thinking: "Thinking",
+  planning: "Planning",
+  searching: "Searching",
   reading: "Reading",
-  writing: "Writing",
   working: "Working",
-  asking: "Needs your answer",
+  writing: "Writing",
+  saving: "Saving",
+  listening: "Listening",
+  waiting: "Waiting",
   done: "Done",
   failed: "Failed",
+  asking: "Needs your answer",
 };
 
 const ENDINGS: ThinkingOrbState[] = ["done", "failed", "asking"];
 
-// The at-work tag: the Badge sizes and spaces the orb as it does shadcn's Spinner.
+// In a Badge: it sizes and spaces the orb as it does shadcn's Spinner.
 const TAGS = [
   { variant: "default", state: "reading" },
   { variant: "secondary", state: "writing" },

@@ -9,8 +9,8 @@ The sidebar has two sections:
 - **Blocks**: one folder per family (Accordion, Button, Data Table, Select, …), each block an
   example built on the stock shadcn primitives.
 - **Components**: Cilo's own components and their parts (beam, chat-composer, data-table,
-  file-upload, meter, number-field, rating, sortable, stepper, thinking-orb, tree, voice-glow,
-  voice-words, working-arc).
+  event-calendar, file-upload, meter, number-field, payment-card, rating, sortable, stepper,
+  thinking-orb, tree, voice-glow, voice-words, working-arc).
 
 ## Run it
 

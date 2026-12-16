@@ -1,9 +1,11 @@
 import { BEAM_COMPONENT } from "./beam/_registry";
 import { CHAT_COMPOSER_COMPONENT } from "./chat-composer/_registry";
 import { DATA_TABLE_COMPONENT } from "./data-table/_registry";
+import { EVENT_CALENDAR_COMPONENT } from "./event-calendar/_registry";
 import { FILE_UPLOAD_COMPONENT } from "./file-upload/_registry";
 import { METER_COMPONENT } from "./meter/_registry";
 import { NUMBER_FIELD_COMPONENT } from "./number-field/_registry";
+import { PAYMENT_CARD_COMPONENT } from "./payment-card/_registry";
 import { RATING_COMPONENT } from "./rating/_registry";
 import { SORTABLE_COMPONENT } from "./sortable/_registry";
 import { STEPPER_COMPONENT } from "./stepper/_registry";
@@ -29,4 +31,6 @@ export const COMPONENTS = [
   ...WORKING_ARC_COMPONENT,
   ...CHAT_COMPOSER_COMPONENT,
   ...VOICE_WORDS_COMPONENT,
+  ...EVENT_CALENDAR_COMPONENT,
+  ...PAYMENT_CARD_COMPONENT,
 ];

@@ -389,6 +389,30 @@
             "allow": ["layout", "text-color"]
           },
           {
+            "pattern": "^EventCalendar(Title)?$",
+            "allow": ["layout", "typography"]
+          },
+          {
+            "pattern": "^EventCalendar(Panel|TimeGrid|Month|Agenda|Year|ViewSwitch|YearDay)$",
+            "allow": ["layout"]
+          },
+          {
+            "pattern": "^EventCalendarToolbar$",
+            "allow": ["layout", "spacing"]
+          },
+          {
+            "pattern": "^EventCalendar(Previous|Next|Today)$",
+            "allow": ["layout", "text-color"]
+          },
+          {
+            "pattern": "^EventCalendarEvent$",
+            "allow": ["layout", "spacing", "typography", "shape", "text-color"]
+          },
+          {
+            "pattern": "^EventCalendarEventTitle$",
+            "allow": ["layout", "typography"]
+          },
+          {
             "pattern": "^Sortable(Content|Lists|ListContent)?$",
             "allow": ["layout", "spacing"]
           },
@@ -435,7 +459,10 @@
   "ignorePatterns": ["registry/shadcn/**"],
   "overrides": [
     {
-      "files": ["registry/cilo/base/blocks/input-group/b-input-group-8.tsx"],
+      "files": [
+        "registry/cilo/base/blocks/input-group/b-input-group-8.tsx",
+        "registry/cilo/components/payment-card/payment-card-brands.tsx"
+      ],
       "rules": {
         "shadcn/no-raw-colors": "off"
       }

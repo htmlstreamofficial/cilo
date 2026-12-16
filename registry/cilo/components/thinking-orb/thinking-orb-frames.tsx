@@ -1,11 +1,17 @@
 // The thinking orb as plain numbers: each state is a function of time that places every dot, with no
 // React, DOM or colour, so the server's still frame and the browser's first frame are one picture.
 
-// The states, in the order a run meets them: the working ones, then the three endings.
+// The states, in the order a run meets them: the nine kinds of work, then the three endings.
 const THINKING_ORB_STATES = [
+  "thinking",
+  "planning",
+  "searching",
   "reading",
   "working",
   "writing",
+  "saving",
+  "listening",
+  "waiting",
   "done",
   "failed",
   "asking",
@@ -24,9 +30,15 @@ const THINKING_ORB_COUNT: Record<ThinkingOrbDetail, number> = {
 
 // The frame each state rests at, in seconds: what the server, reduced motion and a held orb show.
 const THINKING_ORB_REST: Record<ThinkingOrbState, number> = {
+  thinking: 2.4,
+  planning: 3.2,
+  searching: 0.36,
   reading: 1.35,
   working: 1,
   writing: 1.3,
+  saving: 1.25,
+  listening: 0.3,
+  waiting: 1.9,
   done: 2,
   failed: 2,
   asking: 1.3,
@@ -42,9 +54,10 @@ const THINKING_ORB_SETTLES: Partial<Record<ThinkingOrbState, number>> = {
 const THINKING_ORB_STEPS = 20;
 
 const TAU = Math.PI * 2;
+const GOLDEN = Math.PI * (3 - Math.sqrt(5));
 // How far a dot swells and spreads as it comes toward the eye.
 const NEAR = 0.16;
-// Every ring is tipped this far toward the eye, so its face is seen and not its edge.
+// Every globe and ring is tipped this far toward the eye, so its pole is seen and not its edge.
 const TIP = 0.42;
 const TIP_C = Math.cos(TIP);
 const TIP_S = Math.sin(TIP);
@@ -101,6 +114,151 @@ function put(
   out[o + 1] = y * s;
   out[o + 2] = r * s;
   out[o + 3] = k <= 0 ? 0 : k >= 1 ? 1 : k;
+}
+
+// Dot i of n on a globe (a Fibonacci lattice), turned about its pole and tipped toward the eye; left in P.
+const P: [number, number, number] = [0, 0, 0];
+
+function globe(i: number, n: number, turn: number) {
+  const y = 1 - (2 * (i + 0.5)) / n;
+  const rad = Math.sqrt(1 - y * y);
+  const a = i * GOLDEN + turn;
+  const z = Math.sin(a) * rad;
+  P[0] = Math.cos(a) * rad;
+  P[1] = y * TIP_C - z * TIP_S;
+  P[2] = y * TIP_S + z * TIP_C;
+}
+
+// Thinking: a globe turning, and a light that goes round its face against the turn.
+function thinking(t: number, d: ThinkingOrbDetail, out: Float32Array) {
+  const { n, r, R } = SIZE[d];
+  const reach = R * (1 + 0.03 * Math.sin(t * 1.25));
+  const la = 0.9 - t * 1.1;
+  const lx = Math.cos(la) * 0.62;
+  const ly = Math.sin(la) * 0.62;
+  for (let i = 0; i < n; i++) {
+    globe(i, n, t * 0.55);
+    const near = 0.5 + 0.5 * P[2];
+    const lit = Math.max(0, P[0] * lx + P[1] * ly + P[2] * 0.78) ** 3;
+    put(
+      out,
+      i,
+      P[0] * reach,
+      P[1] * reach,
+      P[2],
+      r * (0.7 + 0.3 * near) * (1 + 0.3 * lit),
+      0.08 + 0.4 * near + 0.62 * lit,
+    );
+  }
+}
+
+// Planning: a square lattice of m by m cut to a disc, as x, y and how far along the falling diagonal.
+// Twelve across cut at 5.53 pitches holds 96 dots; four across cut at 1.6 is the square less its corners.
+function grid(m: number, pitch: number, cut: number) {
+  const at: number[] = [];
+  const mid = (m - 1) / 2;
+  for (let row = 0; row < m; row++)
+    for (let col = 0; col < m; col++) {
+      if (Math.hypot(col - mid, row - mid) > cut) continue;
+      at.push(
+        (col - mid) * pitch,
+        (mid - row) * pitch,
+        (col + row) / (2 * (m - 1)),
+      );
+    }
+
+  return at;
+}
+
+const GRID: Record<ThinkingOrbDetail, number[]> = {
+  full: grid(12, 0.155, 5.53),
+  mini: grid(4, 0.42, 1.6),
+};
+// The plan's own measure, in seconds: a cloud, the settle, the steps lit, the letting go.
+const PLAN = { span: 5.2, settle: 1.1, hold: 1.7, release: 4.4, moves: 0.6 };
+
+// Planning: the cloud settles into a grid, the steps are lit in order, and it lets go.
+function planning(t: number, d: ThinkingOrbDetail, out: Float32Array) {
+  const { n, r, R } = SIZE[d];
+  const at = GRID[d];
+  const tt = t % PLAN.span;
+  const set =
+    tt < PLAN.settle
+      ? 0
+      : tt < PLAN.hold
+        ? thinkingOrbEase((tt - PLAN.settle) / PLAN.moves)
+        : tt < PLAN.release
+          ? 1
+          : 1 - thinkingOrbEase((tt - PLAN.release) / PLAN.moves);
+  const front = -0.2 + 1.4 * ((tt - PLAN.hold) / (PLAN.release - PLAN.hold));
+  for (let i = 0; i < n; i++) {
+    globe(i, n, t * 0.9);
+    const near = 0.5 + 0.5 * P[2];
+    const along = at[i * 3 + 2]!;
+    const head = Math.exp(-(((along - front) / 0.1) ** 2));
+    const stepped = 1 / (1 + Math.exp((along - front) / 0.03));
+    const loose = 0.08 + 0.4 * near;
+    const held = 0.24 + 0.3 * stepped + 0.5 * head;
+    put(
+      out,
+      i,
+      P[0] * R * 0.82 * (1 - set) + at[i * 3]! * set,
+      P[1] * R * 0.82 * (1 - set) + at[i * 3 + 1]! * set,
+      P[2] * (1 - set),
+      r * ((0.7 + 0.3 * near) * (1 - set) + (1 + 0.3 * head) * set),
+      loose * (1 - set) + held * set,
+    );
+  }
+}
+
+// Searching: the globe by its parallels, turning, and a scan passing pole to pole.
+function searching(t: number, out: Float32Array) {
+  const { n, r, R } = SIZE.full;
+  const rings = 8;
+  const per = n / rings;
+  const spread = 0.88;
+  const band = 0.2;
+  const scan = 0.9 * Math.sin(t * 1.5);
+  for (let j = 0; j < rings; j++)
+    for (let m = 0; m < per; m++) {
+      const lat = ((j + 0.5) / rings - 0.5) * Math.PI * spread;
+      const y0 = Math.sin(lat);
+      const rad = Math.cos(lat);
+      const a = (m / per) * TAU + t * 0.7 + j * 0.3;
+      const z0 = Math.sin(a) * rad;
+      const y = y0 * TIP_C - z0 * TIP_S;
+      const z = y0 * TIP_S + z0 * TIP_C;
+      const near = 0.5 + 0.5 * z;
+      const hit = Math.exp(-(((y - scan) / band) ** 2));
+      put(
+        out,
+        j * per + m,
+        Math.cos(a) * rad * R,
+        y * R,
+        z,
+        r * (0.7 + 0.3 * near) * (1 + 0.5 * hit),
+        0.06 + 0.32 * near + 0.8 * hit * (0.35 + 0.65 * near),
+      );
+    }
+}
+
+// Searching at twelve dots: one ring, the scan crossing it.
+function searchingMini(t: number, out: Float32Array) {
+  const scan = 0.82 * Math.sin(t * 1.5);
+  for (let m = 0; m < 12; m++) {
+    const a = (m / 12) * TAU + t * 0.45;
+    const y = Math.sin(a) * 0.76;
+    const hit = Math.exp(-(((y - scan) / 0.3) ** 2));
+    put(
+      out,
+      m,
+      Math.cos(a) * 0.76,
+      y,
+      0,
+      MINI_R * (0.86 + 0.4 * hit),
+      0.22 + 0.78 * hit,
+    );
+  }
 }
 
 // Reading: lines of dots, a head running along each; the page turns and it starts again.
@@ -246,6 +404,131 @@ function writingMini(t: number, out: Float32Array) {
       0,
       MINI_R * (0.8 + 0.4 * glow),
       0.22 + 0.3 * inked + 0.6 * glow,
+    );
+  }
+}
+
+// Saving: a stack of rings, and a write dropping through it a layer at a time.
+function saving(t: number, out: Float32Array) {
+  const { n, r, R } = SIZE.full;
+  const layers = 4;
+  const per = n / layers;
+  const gap = 0.36;
+  const wide = 0.74;
+  const front = ((t % 2.8) / 2.8) * (layers + 2.2) - 0.8;
+  const cleared =
+    front > layers + 0.4 ? thinkingOrbEase((front - layers - 0.4) / 0.8) : 0;
+  for (let j = 0; j < layers; j++)
+    for (let m = 0; m < per; m++) {
+      const a = (m / per) * TAU + t * 0.45 * (j % 2 ? -1 : 1) + j * 0.4;
+      const hit = Math.exp(-(((j - front) / 0.5) ** 2));
+      const kept = (1 / (1 + Math.exp((j - front) / 0.12))) * (1 - cleared);
+      const y0 = ((layers - 1) / 2 - j) * gap - 0.05 * hit;
+      const rad = wide * (1 + 0.05 * hit);
+      const z0 = Math.sin(a) * rad;
+      const near = 0.5 + 0.5 * Math.sin(a);
+      put(
+        out,
+        j * per + m,
+        Math.cos(a) * rad * R,
+        (y0 * TIP_C - z0 * TIP_S) * R,
+        y0 * TIP_S + z0 * TIP_C,
+        r * (0.7 + 0.3 * near) * (1 + 0.35 * hit),
+        0.06 +
+          0.28 * near +
+          0.24 * kept * (0.4 + 0.6 * near) +
+          0.6 * hit * (0.45 + 0.55 * near),
+      );
+    }
+}
+
+// Saving at twelve dots: three bowed edges of a stack, the write dropping through them.
+function savingMini(t: number, out: Float32Array) {
+  const front = ((t % 2.8) / 2.8) * 5.2 - 0.8;
+  const cleared = front > 3.4 ? thinkingOrbEase((front - 3.4) / 0.8) : 0;
+  for (let j = 0; j < 3; j++)
+    for (let m = 0; m < 4; m++) {
+      const x = (m - 1.5) * 0.42;
+      const hit = Math.exp(-(((j - front) / 0.5) ** 2));
+      const kept = (1 / (1 + Math.exp((j - front) / 0.12))) * (1 - cleared);
+      put(
+        out,
+        j * 4 + m,
+        x,
+        (1 - j) * 0.46 + 0.07 - 0.14 * (1 - (x / 0.63) ** 2) - 0.06 * hit,
+        0,
+        MINI_R * (0.86 + 0.34 * hit),
+        0.22 + 0.3 * kept + 0.6 * hit,
+      );
+    }
+}
+
+// Listening: ripples from the middle, as loud as the voice.
+const RIPPLES: Record<ThinkingOrbDetail, { count: number; at: number }[]> = {
+  full: [4, 8, 12, 16, 24, 32].map((count, j) => ({
+    count,
+    at: 0.13 + j * 0.16,
+  })),
+  mini: [
+    { count: 4, at: 0.36 },
+    { count: 8, at: 0.88 },
+  ],
+};
+
+function listening(
+  t: number,
+  d: ThinkingOrbDetail,
+  out: Float32Array,
+  level: number,
+) {
+  const { r, R } = SIZE[d];
+  const rings = RIPPLES[d];
+  // With no level handed in, a voice of its own: syllables swell and drop, they do not roll.
+  const voice =
+    0.3 +
+    0.7 *
+      (level >= 0
+        ? Math.min(1, level)
+        : 0.45 + 0.55 * Math.abs(Math.sin(t * 6.5) * Math.sin(t * 2.1)));
+  let i = 0;
+  rings.forEach(({ count, at }, j) => {
+    const wave = Math.sin(t * 5.4 - j * (d === "full" ? 1.05 : 1.7));
+    const push = Math.max(0, wave) * voice;
+    const rad = at * (1 + 0.06 * wave * voice) * R;
+    for (let m = 0; m < count; m++, i++) {
+      const a =
+        (m / count) * TAU +
+        (j % 2 ? Math.PI / count : 0) +
+        t * 0.1 * (j % 2 ? 1 : -1);
+      put(
+        out,
+        i,
+        Math.cos(a) * rad,
+        Math.sin(a) * rad,
+        0,
+        r * (1 + 0.45 * push),
+        0.14 + 0.26 * (1 - j / rings.length) + 0.6 * push,
+      );
+    }
+  });
+}
+
+// Waiting: a smaller globe that only breathes; an agent standing by, so nothing travels.
+function waiting(t: number, d: ThinkingOrbDetail, out: Float32Array) {
+  const { n, r, R } = SIZE[d];
+  const breath = 0.5 - 0.5 * Math.cos((t * TAU) / 3.8);
+  const reach = R * (0.8 + 0.06 * breath);
+  for (let i = 0; i < n; i++) {
+    globe(i, n, 0.5 + t * 0.08);
+    const near = 0.5 + 0.5 * P[2];
+    put(
+      out,
+      i,
+      P[0] * reach,
+      P[1] * reach,
+      P[2],
+      r * (0.72 + 0.28 * near),
+      (0.08 + 0.3 * near) * (0.6 + 0.4 * breath) + 0.26 * breath * near,
     );
   }
 }
@@ -422,27 +705,35 @@ function asking(t: number, d: ThinkingOrbDetail, out: Float32Array) {
 
 const DRAW: Record<
   ThinkingOrbState,
-  (t: number, d: ThinkingOrbDetail, out: Float32Array) => void
+  (t: number, d: ThinkingOrbDetail, out: Float32Array, level: number) => void
 > = {
+  thinking,
+  planning,
+  searching: (t, d, out) =>
+    d === "mini" ? searchingMini(t, out) : searching(t, out),
   reading,
   working: (t, d, out) =>
     d === "mini" ? workingMini(t, out) : working(t, out),
   writing: (t, d, out) =>
     d === "mini" ? writingMini(t, out) : writing(t, out),
+  saving: (t, d, out) => (d === "mini" ? savingMini(t, out) : saving(t, out)),
+  listening,
+  waiting,
   done,
   failed,
   asking,
 };
 
-// Writes the frame of `state` at `t` seconds into `out`, four floats a dot: x, y, radius, light.
-// The orb is a circle of radius 1 about 0,0 with y up; light runs 0 to 1.
+// Writes the frame of `state` at `t` seconds into `out`, four floats a dot: x, y, radius, light, in a
+// circle of radius 1 about 0,0 with y up; `level` (0 to 1) is the voice while listening, below 0 its own.
 function thinkingOrbFrame(
   state: ThinkingOrbState,
   detail: ThinkingOrbDetail,
   t: number,
   out: Float32Array,
+  level = -1,
 ) {
-  DRAW[state](t, detail, out);
+  DRAW[state](t, detail, out, level);
 
   return out;
 }

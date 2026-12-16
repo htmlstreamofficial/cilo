@@ -246,7 +246,7 @@ interface Session {
   place: Spot | null;
   overList: string | null;
   draft: Spot | null;
-  // B4's last answer, held for a frame after a draft step while layout settles.
+  // The collision check's last answer, held for a frame after a draft step while layout settles.
   returned: Collision[];
   settling: boolean;
   gone: Set<string>;
@@ -254,7 +254,7 @@ interface Session {
   outcome: Outcome | null;
   // The source place's words at pick-up, said when the item leaves the value mid-drag.
   home: SortableLabelPlace;
-  // The value B9 last checked the place against.
+  // The value the place was last checked against.
   seen: ReadonlyMap<string, readonly string[]>;
   // The control inside the item that held focus, found again after a remount the drag causes.
   focus: FocusPlan | null;
@@ -296,7 +296,7 @@ interface FocusRequest {
   ended?: boolean;
 }
 
-// How a drag's end treats focus: the handle (F1), a control found again only if lost, or the
+// How a drag's end treats focus: the handle, a control found again only if lost, or the
 // session's own control found again only if lost.
 type EndFocus = "handle" | FocusPlan | null;
 
@@ -928,7 +928,7 @@ function createController(setters: Setters): Controller {
         cancel(c, exitPlan(c, s, event.target, false));
       },
       // A press inside a drafted item is prevented: the cancel detaches the pressed node, and the
-      // browser would then move focus to the body, past the control found again at home (K1).
+      // browser would then move focus to the body, past the control found again at home.
       pointerDown: (event) => {
         const s = c.session;
         if (!s?.keyboard) return;
@@ -1089,7 +1089,7 @@ function speakPlace(c: Controller, s: Session, again: boolean) {
   announce(c, view.labels.over({ ...words, ...neighbourLabels(view, place) }));
 }
 
-// After the engine moved: a new place or draft from B4 renders and, once changed, is said.
+// After the engine moved: a new place or draft from the collision check renders, said once changed.
 function syncDrag(c: Controller) {
   const s = c.session;
   if (!s || s.keyboard) return;
@@ -1099,7 +1099,7 @@ function syncDrag(c: Controller) {
   if (placeChanged) speakPlace(c, s, false);
 }
 
-// B4's answer recorded with the place, list and draft it stands for.
+// The collision check's answer recorded with the place, list and draft it stands for.
 function note(
   s: Session,
   place: Spot | null,
@@ -1133,7 +1133,7 @@ function collide(
   return listsCollision(c, s, args);
 }
 
-// A key drag lands where B3 put it: the item at that index, or the list's own droppable.
+// A key drag lands where the key step put it: the item at that index, or the list's own droppable.
 function keyCollision(c: Controller, s: Session): Collision[] {
   const view = c.view;
   const spot = s.place;
@@ -1197,7 +1197,7 @@ function isClosed(c: Controller, s: Session, list: string) {
 }
 
 // Several lists: the pointer picks the list, the source keeps the engine's own sort, another ranked
-// list takes a draft at the insertion point and the engine sees only its droppable (U8).
+// list takes a draft at the insertion point and the engine sees only its droppable.
 function listsCollision(
   c: Controller,
   s: Session,
@@ -1282,7 +1282,7 @@ function insertionIndex(
   return index;
 }
 
-// B3: one place per arrow, never into a refused place or a closed list; the copy follows.
+// One place per arrow, never into a refused place or a closed list; the copy follows.
 function keyStep(
   c: Controller,
   event: KeyboardEvent,
@@ -1505,7 +1505,7 @@ function enterBeyond(
 }
 
 // Where the copy goes for a key place: the target slot in the item's own list, else the current
-// rect kept inside the list's content (U4) or beside its neighbour there.
+// rect kept inside the list's content or beside its neighbour there.
 function keyCoordinates(
   c: Controller,
   s: Session,
@@ -1764,7 +1764,7 @@ function requestFocus(c: Controller, id: string, ended = false) {
   c.bump();
 }
 
-// A drag ending in a remount (a draft sent home) finds its focused control again (K1).
+// A drag ending in a remount (a draft sent home) finds its focused control again.
 function restoreFocus(c: Controller, id: string, plan: FocusPlan | null) {
   if (!plan) return;
   c.focusRequest = { id, input: c.inputs, plan, ended: true };
@@ -1809,7 +1809,7 @@ function planFor(item: HTMLElement, control: Element): FocusPlan {
   };
 }
 
-// F3: focus inside the moved item, or in the popup its opener controls, is found again after.
+// Focus inside the moved item, or in the popup its opener controls, is found again after.
 function focusPlan(c: Controller, id: string): FocusPlan | null {
   const item = entryOf(c, id)?.node;
   const active = document.activeElement;
@@ -1821,7 +1821,7 @@ function focusPlan(c: Controller, id: string): FocusPlan | null {
 }
 
 // An exit inside the dragged item: the control it reached, or the one a press lands on, else the
-// session's own; an exit elsewhere keeps no plan (F2).
+// session's own; an exit elsewhere keeps no plan.
 function exitPlan(
   c: Controller,
   s: Session,
@@ -1901,7 +1901,7 @@ function pastEnd(view: RootView, at: Spot, spot: Spot) {
   );
 }
 
-// B9: a value change leaving the place past its list's end, or taking an item out of that list
+// A value change leaving the place past its list's end, or taking an item out of that list
 // so the place's neighbours change, cancels; an added item or a far removal keeps the drag.
 function placeLost(view: RootView, s: Session) {
   const seen = s.seen;
@@ -2015,7 +2015,7 @@ function enlistItem(c: Controller, id: string, entry: ItemEntry) {
   };
 }
 
-// B9: the dragged item left without coming back in the same commit; a draft into a list that
+// The dragged item left without coming back in the same commit; a draft into a list that
 // does not render it goes home and closes that list, any other loss cancels.
 function itemLost(c: Controller, id: string) {
   const s = c.session;
@@ -2326,7 +2326,7 @@ function SortableRoot({
     ],
   );
 
-  // B5: recomputed whenever the value or the rules change during a drag.
+  // Recomputed whenever the value or the rules change during a drag.
   const derived = React.useMemo(() => {
     const at = drag.active === null ? null : locate(view.lists, drag.active);
     if (drag.active === null || !at)

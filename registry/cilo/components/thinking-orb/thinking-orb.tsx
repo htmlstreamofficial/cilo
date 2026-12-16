@@ -3,6 +3,7 @@
 import * as React from "react";
 
 import { cn } from "@/lib/utils";
+import type { BeamPaint } from "@/components/cilo/beam/beam";
 import {
   THINKING_ORB_COUNT,
   THINKING_ORB_REST,
@@ -21,6 +22,8 @@ type ThinkingOrbProps = Omit<React.ComponentProps<"svg">, "children"> & {
   state?: ThinkingOrbState;
   detail?: ThinkingOrbDetail;
   play?: boolean;
+  level?: number;
+  paint?: BeamPaint;
   label?: string;
 };
 
@@ -28,7 +31,10 @@ type ThinkingOrbProps = Omit<React.ComponentProps<"svg">, "children"> & {
 interface ThinkingOrbRun {
   state: ThinkingOrbState;
   detail: ThinkingOrbDetail;
+  paint: BeamPaint | undefined;
   t: number;
+  // How loud the voice is while listening, 0 to 1; below 0 the orb keeps a voice of its own.
+  level: number;
   // How far a change of state has travelled, 0 to 1, from the frame held in `from`.
   mix: number;
   seen: boolean;
@@ -130,6 +136,33 @@ function isEnding(state: ThinkingOrbState) {
   return state === "done" || state === "failed" || state === "asking";
 }
 
+// A paint lays its three inks along the orb's rising diagonal in this many bands, foot to head.
+const PAINT_BANDS = 5;
+
+// A cross and an exclamation mark take the ink of what happened over any paint: the text colour.
+function bandsOf(state: ThinkingOrbState, paint: BeamPaint | undefined) {
+  return paint && state !== "failed" && state !== "asking" ? PAINT_BANDS : 1;
+}
+
+// The band a dot at x, y falls in: 0 at the lower left, the last at the upper right.
+function bandOf(x: number, y: number, bands: number) {
+  if (bands === 1) return 0;
+
+  return Math.max(
+    0,
+    Math.min(bands - 1, Math.floor(((x + y) * 0.55 + 0.5) * bands)),
+  );
+}
+
+// A band's ink: the paint's first, second and third ink, and an even mix between each pair.
+function inkOf(paint: BeamPaint | undefined, band: number, bands: number) {
+  if (!paint || bands === 1) return "currentColor";
+  const ink = (n: number) => `var(--beam-${paint}-${n})`;
+  if (band % 2 === 0) return ink(band / 2 + 1);
+
+  return `color-mix(in oklab, ${ink((band + 1) / 2)}, ${ink((band + 3) / 2)})`;
+}
+
 // A dot keeps about its own weight as the orb grows: its radius follows the size by a root.
 function gainOf(detail: ThinkingOrbDetail, side: number) {
   return ((detail === "full" ? 64 : 20) / side) ** 0.3;
@@ -141,17 +174,22 @@ function restFrame(state: ThinkingOrbState, detail: ThinkingOrbDetail) {
   return thinkingOrbFrame(state, detail, THINKING_ORB_REST[state], frame);
 }
 
-// Each light step's dots as one path of closed circles in the 2-unit viewBox, dimmest step first;
-// circles of one step wind alike, so where they overlap they fill once.
-function framePaths(frame: Float32Array, gain: number) {
-  const paths: string[] = Array.from({ length: THINKING_ORB_STEPS }, () => "");
+// Each band's light steps' dots as one path of closed circles in the 2-unit viewBox, dimmest first;
+// circles of one path wind alike, so where they overlap they fill once.
+function framePaths(frame: Float32Array, gain: number, bands = 1) {
+  const paths: string[] = Array.from(
+    { length: bands * THINKING_ORB_STEPS },
+    () => "",
+  );
   for (let o = 0; o < frame.length; o += 4) {
     const r = frame[o + 2]! * gain;
     const radius = r.toFixed(4);
     const across = (2 * r).toFixed(4);
     const left = (1 + frame[o]! - r).toFixed(4);
     const top = (1 - frame[o + 1]!).toFixed(4);
-    const step = thinkingOrbStep(frame[o + 3]!);
+    const step =
+      bandOf(frame[o]!, frame[o + 1]!, bands) * THINKING_ORB_STEPS +
+      thinkingOrbStep(frame[o + 3]!);
     paths[step] =
       (paths[step] ?? "") +
       `M${left} ${top}a${radius} ${radius} 0 1 0 ${across} 0a${radius} ${radius} 0 1 0 -${across} 0`;
@@ -160,8 +198,13 @@ function framePaths(frame: Float32Array, gain: number) {
   return paths;
 }
 
-function writePaths(svg: SVGSVGElement, frame: Float32Array, gain: number) {
-  const paths = framePaths(frame, gain);
+function writePaths(
+  svg: SVGSVGElement,
+  frame: Float32Array,
+  gain: number,
+  bands: number,
+) {
+  const paths = framePaths(frame, gain, bands);
   for (let step = 0; step < paths.length; step++) {
     const node = svg.children[step];
     const d = paths[step];
@@ -175,13 +218,20 @@ function writePaths(svg: SVGSVGElement, frame: Float32Array, gain: number) {
 function show(svg: SVGSVGElement, run: ThinkingOrbRun) {
   if (run.side <= 0) return;
   const frame = run.cur ?? restFrame(run.state, run.detail);
-  writePaths(svg, frame, gainOf(run.detail, run.side));
+  writePaths(
+    svg,
+    frame,
+    gainOf(run.detail, run.side),
+    bandsOf(run.state, run.paint),
+  );
 }
 
 function ThinkingOrb({
   state,
   detail = "mini",
   play = true,
+  level,
+  paint,
   label,
   className,
   ref,
@@ -189,6 +239,7 @@ function ThinkingOrb({
 }: ThinkingOrbProps) {
   const known = state === undefined || isState(state);
   const drawn = state !== undefined && isState(state) ? state : DEFAULT_STATE;
+  const bands = bandsOf(drawn, paint);
   const live = useMotionAllowed() && play;
   const named = Boolean(
     label || props["aria-label"] || props["aria-labelledby"],
@@ -199,7 +250,9 @@ function ThinkingOrb({
   const run = React.useRef<ThinkingOrbRun>({
     state: drawn,
     detail,
+    paint,
     t: THINKING_ORB_REST[drawn],
+    level: -1,
     mix: 1,
     seen: true,
     side: 0,
@@ -215,8 +268,9 @@ function ThinkingOrb({
       framePaths(
         restFrame(drawn, detail),
         gainOf(detail, DEFAULT_SIDE[detail]),
+        bands,
       ),
-    [drawn, detail],
+    [drawn, detail, bands],
   );
 
   React.useEffect(() => {
@@ -226,6 +280,11 @@ function ThinkingOrb({
       `ThinkingOrb: state must be one of ${THINKING_ORB_STATES.join(", ")}, got "${String(state)}". It draws ${DEFAULT_STATE} instead.`,
     );
   }, [known, state]);
+
+  // The voice reaches the running loop on its next frame; the still frame never reads it.
+  React.useLayoutEffect(() => {
+    run.current.level = level ?? -1;
+  }, [level]);
 
   // The box, read before the first frame (clientWidth ignores transforms), then followed on resize.
   React.useLayoutEffect(() => {
@@ -292,14 +351,15 @@ function ThinkingOrb({
 
     const advance = (dt: number) => {
       r.t += dt;
-      thinkingOrbFrame(r.state, detail, r.t, cur);
+      thinkingOrbFrame(r.state, detail, r.t, cur, r.level);
       if (r.mix < 1) {
         r.mix = Math.min(1, r.mix + dt / MORPH);
         const eased = thinkingOrbEase(r.mix);
         for (let i = 0; i < cur.length; i++)
           cur[i] = from[i]! + (cur[i]! - from[i]!) * eased;
       }
-      if (r.side > 0) writePaths(svg, cur, gainOf(detail, r.side));
+      if (r.side > 0)
+        writePaths(svg, cur, gainOf(detail, r.side), bandsOf(r.state, r.paint));
     };
 
     const watch =
@@ -339,15 +399,17 @@ function ThinkingOrb({
     if (!svg) return;
     const r = run.current;
     r.detail = detail;
+    r.paint = paint;
     if (!live) r.cur = null;
     show(svg, r);
-  }, [drawn, detail, live]);
+  }, [drawn, detail, live, paint]);
 
   return (
     <svg
       ref={composedRef}
       data-slot="thinking-orb"
       data-state={drawn}
+      data-paint={paint}
       viewBox="0 0 2 2"
       role={named ? "img" : undefined}
       aria-label={label}
@@ -359,8 +421,8 @@ function ThinkingOrb({
         <path
           key={step}
           d={d || undefined}
-          fill="currentColor"
-          fillOpacity={thinkingOrbAlpha(step)}
+          fill={inkOf(paint, Math.floor(step / THINKING_ORB_STEPS), bands)}
+          fillOpacity={thinkingOrbAlpha(step % THINKING_ORB_STEPS)}
           suppressHydrationWarning
         />
       ))}

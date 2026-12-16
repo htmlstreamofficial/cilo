@@ -351,7 +351,7 @@ function SortableListContent<T = unknown>({
     );
   const { items } = lane;
 
-  // Keyed by id, so an item moved to another lane remounts there whatever key the block gives.
+  // Keyed by id, so an item moved to another lane remounts there whatever key your render gives.
   const rows = lane.ids.map((id, index) => (
     <React.Fragment key={id}>
       {children(items.get(id) as T, index)}

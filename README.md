@@ -11,7 +11,7 @@ registry's source, the scripts that build it into installable JSON (`r/`), and a
   shadcn components in your project (`@/components/ui/<name>`) and never replace them.
 - **Cilo components**, a core plus optional parts (`data-table` and `data-table-pagination`, `tree` and
   `tree-checkbox`): data-table (TanStack Table), stepper, tree, number-field, meter, rating, file-upload, sortable,
-  thinking-orb, beam, voice-glow, working-arc, chat-composer and voice-words. They install under
+  thinking-orb, beam, voice-glow, working-arc, chat-composer, voice-words, event-calendar and payment-card. They install under
   `components/cilo/<component>/`, beside the blocks and apart from the stock primitives (a hook under
   `hooks/cilo/<component>/`, a helper under `lib/cilo/<component>/`).
 - **Palettes**: `cilo` (the default), `greige`, `neutral`, `stone`, `zinc`, `mauve`, `olive`, `mist`, `taupe`,
